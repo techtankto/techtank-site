@@ -52,16 +52,16 @@ the fix. To skip the hook in a pinch, commit with `--no-verify`; CI still runs e
 ## Curating events
 
 Past Luma events reach the site through the scraped archive (`pnpm scrape:luma`, see
-[scripts/luma/README.md](scripts/luma/README.md)). To add what Luma doesn't know about (a pitch,
+[packages/scraper/src/luma/README.md](packages/scraper/src/luma/README.md)). To add what Luma doesn't know about (a pitch,
 speakers, a recording, photos, slides):
 
-- **Archived Luma events:** add an entry to `constants/luma-event-extras.ts`, keyed by the event's
-  Luma id from `constants/luma-events.generated.ts`. Luma stays the source for the title, date,
+- **Archived Luma events:** add an entry to `apps/web/constants/luma-event-extras.ts`, keyed by the event's
+  Luma id from `apps/web/constants/luma-events.generated.ts`. Luma stays the source for the title, date,
   cover, and location; don't copy those.
 - **Events the archive doesn't have** (Meetup-era and older): add or edit the entry in
-  `constants/events.ts`.
+  `apps/web/constants/events.ts`.
 
-**Slides** go in `public/slides/`, linked from the speaker's `slidesUrl`, named:
+**Slides** go in `apps/web/public/slides/`, linked from the speaker's `slidesUrl`, named:
 
 ```text
 <yyyy-mm-dd>-<talk-title>-<speaker-name>.pdf
@@ -70,8 +70,8 @@ speakers, a recording, photos, slides):
 
 Use the event's date in Toronto time and kebab-case for the rest. Get the speaker's OK before
 publishing their deck, and keep files under about 10 MB. `slidesUrl` can also point to a hosted
-deck instead. `constants/slides.test.ts` checks the naming, the date, and that every file in
-`public/slides/` is linked.
+deck instead. `apps/web/constants/slides.test.ts` checks the naming, the date, and that every file in
+`apps/web/public/slides/` is linked.
 
 ## Branches
 

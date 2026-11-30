@@ -5,7 +5,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-patch"]
-    directory: "/"
+    directories:
+      - "/"
+      - "/apps/web"
+      - "/packages/scraper"
     schedule:
       interval: "monthly"
     cooldown:

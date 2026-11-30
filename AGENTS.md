@@ -16,8 +16,9 @@ to be. Read it for context on prior decisions (why a route was shaped that
 way, what a design token replaced), not as a spec to keep in sync.
 
 House standards live in the vendored skills and load via skill discovery; see
-§House standards. Application code lives in `app/`, with shared pieces in
-`components/`, `constants/`, and `public/`. The initial UI scaffold was
+§House standards. This repo is a pnpm workspace monorepo: the Next.js site lives
+in `apps/web/` (`app/`, `components/`, `constants/`, `public/`) and the Luma and
+Instagram scrapers live in `packages/scraper/`. The initial UI scaffold was
 generated from the prior PRD via
 [v0](https://v0.app/chat/website-generation-from-prd-eLek8w4RJMh).
 
@@ -30,6 +31,9 @@ For developer-facing setup (scripts, directory tree, route map), see
 .
 ├── AGENTS.md              # Primary agent context
 ├── CLAUDE.md              # Claude Code stub that includes AGENTS.md
+├── apps/web/              # @techtank/web (Next.js App Router site)
+├── packages/scraper/      # @techtank/scraper (Luma + Instagram scrapers)
+├── db/                    # Supabase config, migrations, seed
 ├── .agents/skills/        # vendored house-standard skills (copied, portable)
 ├── .claude/skills/        # same skills (symlinked to .agents/skills/)
 └── docs/
@@ -133,7 +137,7 @@ user-facing name.
   Studio `54523`. Run it with `pnpm db:start` / `db:stop` /
   `db:reset`.
   Multiple stacks can run at once.
-- **Env:** copy `.env.example` → `.env.local` and fill the anon key
+- **Env:** copy `apps/web/.env.example` → `apps/web/.env.local` and fill the anon key
   from `pnpm db:start` output, plus the Slack notification secrets
   (`SLACK_WEBHOOK_URL`, `SLACK_BOT_TOKEN`, `PUBLIC_SITE_URL`). The Slack
   OIDC credentials go in `db/.env.example` → `db/.env`.
