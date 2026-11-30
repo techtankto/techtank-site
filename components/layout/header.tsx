@@ -4,7 +4,7 @@ import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, QrCode, X } from "lucide-react";
+import { Download, Gift, Menu, Palette, QrCode, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SlackIcon } from "@/components/ui/icons";
 import { JoinDropdown } from "@/components/ui/join-dropdown";
@@ -63,9 +63,10 @@ const logoDownloadItems = [
 ];
 
 const styles = {
-  brandDialogLink: cva(
-    "text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-  ),
+  brandDialog: cva("md:max-w-md lg:max-w-md"),
+  brandButtonList: cva("flex list-none flex-col items-stretch gap-2"),
+  listRemoveStyles: cva("contents"),
+  leadingIcon: cva("mr-2 size-4"),
 };
 
 // Active for the item's own page and everything under it, e.g. About for /about/team.
@@ -116,24 +117,43 @@ export function Header() {
             priority
           />
         </Link>
-        <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)} title="Need our logo?">
-          <ul className="list-inside list-disc space-y-2">
-            <p>Download one of the version below:</p>
+        <Dialog
+          open={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+          title="Need our logo?"
+          className={styles.brandDialog()}
+        >
+          <p>Download one of the version below:</p>
+          <ul className={styles.brandButtonList()}>
             {logoDownloadItems.map(({ label, href, fileName }) => (
-              <li key={href}>
-                <a href={href} download={fileName} className={styles.brandDialogLink()}>
-                  {label}
-                </a>
+              <li key={href} className={styles.listRemoveStyles()}>
+                <Button variant="primary" size="sm" asChild>
+                  <a href={href} download={fileName}>
+                    <Download className={styles.leadingIcon()} aria-hidden="true" />
+                    {label}
+                  </a>
+                </Button>
               </li>
             ))}
           </ul>
 
-          <p>
-            Or go to our{" "}
-            <Link href="/resources/media-kit" className={styles.brandDialogLink()}>
-              Resources Page
-            </Link>
-          </p>
+          <p>Or go to one of the resources pages below:</p>
+
+          <div className={styles.brandButtonList()}>
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/resources/media-kit">
+                <Gift className={styles.leadingIcon()} aria-hidden="true" />
+                Media Kit
+              </Link>
+            </Button>
+
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/resources/design-system">
+                <Palette className={styles.leadingIcon()} aria-hidden="true" />
+                Design System
+              </Link>
+            </Button>
+          </div>
         </Dialog>
 
         {/* Desktop Navigation */}
