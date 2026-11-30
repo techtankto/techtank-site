@@ -5,7 +5,7 @@ Toronto's volunteer-run tech community website. The redesign moves away from a
 flat "link-tree" layout toward a conversion-oriented onboarding hub that funnels
 visitors into specific roles — attendee, speaker, host, sponsor, or organizer.
 
-Specs live in [`docs/prd/`](./docs/prd/); application code lives in [`app/`](./app).
+Specs live in [`docs/prd/`](./docs/prd/); the Next.js site lives in [`apps/web/`](./apps/web), the scrapers live in [`apps/scraper/`](./apps/scraper), and shared schemas and types live in [`packages/shared/`](./packages/shared).
 The initial UI scaffold was generated from the PRD via v0 —
 [original prompt and generation](https://v0.app/chat/website-generation-from-prd-eLek8w4RJMh).
 
@@ -39,13 +39,13 @@ Then open <http://localhost:3000>.
 
 ### Environment Variables
 
-Some features require environment variables to function correctly. Copy `.env.example` to `.env.local` and populate the values:
+Some features require environment variables to function correctly. Copy `apps/web/.env.example` to `apps/web/.env.local` and populate the values:
 
 | Variable           | What it is                                                                                          |
 | ------------------ | --------------------------------------------------------------------------------------------------- |
 | `LUMA_CALENDAR_ID` | The Luma calendar ID (e.g. `cal-...`) used to fetch upcoming and past events on the `/events` page. |
 
-See `scripts/instagram/README.md` for Instagram-specific environment variables.
+See `apps/scraper/src/instagram/README.md` and `apps/scraper/src/luma/README.md` for scraper environment variables.
 
 ### Scripts
 
@@ -75,9 +75,9 @@ install (an older global CLI will silently ignore parts of
 `config.toml`).
 
 ```bash
-pnpm db:start                 # boots Postgres, Studio, etc.
-cp .env.example .env.local    # then paste the anon key from db:start output
-cp db/.env.example db/.env    # Slack OIDC credentials
+pnpm db:start                                   # boots Postgres, Studio, etc.
+cp apps/web/.env.example apps/web/.env.local    # then paste the anon key from db:start output
+cp db/.env.example db/.env                      # Slack OIDC credentials
 pnpm dev
 ```
 
@@ -149,7 +149,7 @@ and your **workspace / team ID** (`T…`, from _About this workspace_). Then:
    posting. Name it **Tanky**, install it, and copy the `xoxb-…` **Bot
    User OAuth Token**. Add an **Incoming Webhook** on the organizers'
    channel for the alert.
-4. **Secrets** — `db/.env`: `SLACK_OIDC_CLIENT_ID/SECRET`. `.env.local`:
+4. **Secrets** — `db/.env`: `SLACK_OIDC_CLIENT_ID/SECRET`. `apps/web/.env.local`:
    `NEXT_PUBLIC_SUPABASE_URL/ANON_KEY`, `NEXT_PUBLIC_SLACK_TEAM_ID`,
    `SLACK_WEBHOOK_URL`, `SLACK_BOT_TOKEN`, `PUBLIC_SITE_URL`. Hosted: OIDC
    creds in the Supabase dashboard, everything else in Vercel.
@@ -172,58 +172,66 @@ See [`AGENTS.md`](./AGENTS.md) for the backend conventions.
 
 ## Project structure
 
-The tree below doubles as a route map — each directory under `app/` is a
-route, annotated with its purpose. Folders in parentheses (e.g. `(site)`)
-are route groups: they scope a shared layout without adding a URL segment.
+The tree below doubles as a route map: the repo is a pnpm workspace monorepo with the Next.js site in `apps/web/`, the scrapers in `apps/scraper/`, and shared schemas and types in `packages/shared/`. Each directory under `apps/web/app/` is a route, annotated with its purpose. Folders in parentheses (e.g. `(site)`) are route groups: they scope a shared layout without adding a URL segment.
 
 ```
 .
-├── app/                            # Next.js App Router routes
-│   ├── layout.tsx                  # Root layout (fonts, SEO, theme provider)
-│   ├── (site)/                     # Public site route group (no URL segment)
-│   │   ├── layout.tsx              # Site chrome (header, footer)
-│   │   ├── page.tsx                # /                    Social-proof-driven home
-│   │   ├── about/                  # /about               Values & community manifesto
-│   │   ├── events/                 # /events              Upcoming (Luma) + past event timeline
-│   │   ├── get-involved/           # /get-involved        Onboarding hub (shared layout)
-│   │   │   ├── speak-or-facilitate/#   /speak-or-facilitate  Speaker/facilitator intake
-│   │   │   ├── host/               #   /host              Host intake
-│   │   │   ├── sponsor/            #   /sponsor           Sponsor intake
-│   │   │   ├── organizer/          #   /organizer         Organizer intake
-│   │   │   └── donate/             #   /donate            (via next.config rewrites) Interac e-transfer donation info
-│   │   ├── tasks/                  # /tasks               Public board of tasks to pick up + apply
-│   │   ├── legal/                  # /legal               Legal documents (shared layout)
-│   │   │   ├── terms-of-service/   #   /terms-of-service
-│   │   │   ├── privacy-policy/     #   /privacy-policy
-│   │   │   └── code-of-conduct/    #   /code-of-conduct
-│   │   └── resources/              # /resources
-│   │       ├── media-kit/          #   /resources/media-kit     Brand assets + fast facts
-│   │       └── design-system/      #   /resources/design-system  Brand guidelines — design tokens & component reference
-│   ├── admin/                      # /admin               Organizer back office (Supabase auth)
-│   │   ├── layout.tsx              # Admin chrome + auth gate
-│   │   ├── login/                  #   /admin/login       Sign in with Slack
-│   │   └── tasks/                  #   /admin/tasks       Manage tasks + applicants
-│   ├── api/health/                 # /api/health          Database health check + Supabase keepalive
-│   ├── auth/callback/              #   /auth/callback     Slack OAuth callback
-│   └── globals.css
-├── components/
-│   ├── layout/                     # Header, Footer
-│   ├── ui/                         # Reusable UI (buttons, cards, sections, etc.)
-│   ├── contribution/              # Public contribution-board UI
-│   ├── admin/                      # Admin back-office UI
-│   └── auth/                       # Admin login form
-├── constants/                      # Structured data (events, sponsors, board vocabulary)
-├── hooks/                          # Reusable React hooks (useMutation)
-├── utils/                          # Helpers (theme, Supabase clients)
-├── db/                             # Supabase — config, migrations, seed
-├── proxy.ts                        # Admin session refresh + route guard
-├── docs/prd/                       # Product requirements pipeline (01-brief → 06-plan)
-├── .agents/skills/                 # Vendored house-standard skills (copied, portable)
-├── .claude/skills/                 # Same skills (symlinked to .agents/skills/)
-├── public/                         # Static assets (images, downloads, social media dumps)
-├── assets/fonts/                   # Build-only files, not served (OG image title font)
-├── next.config.ts
-└── tsconfig.json
+├── apps/web/                         # @techtank/web — Next.js App Router site
+│   ├── app/                          # Next.js App Router routes
+│   │   ├── layout.tsx                # Root layout (fonts, SEO, theme provider)
+│   │   ├── (site)/                   # Public site route group (no URL segment)
+│   │   │   ├── layout.tsx            # Site chrome (header, footer)
+│   │   │   ├── page.tsx              # /                    Social-proof-driven home
+│   │   │   ├── about/                # /about               Values & community manifesto
+│   │   │   ├── events/               # /events              Upcoming (Luma) + past event timeline
+│   │   │   ├── get-involved/         # /get-involved        Onboarding hub (shared layout)
+│   │   │   │   ├── speak-or-facilitate/# /speak-or-facilitate Speaker/facilitator intake
+│   │   │   │   ├── host/             #   /host              Host intake
+│   │   │   │   ├── sponsor/          #   /sponsor           Sponsor intake
+│   │   │   │   ├── organizer/        #   /organizer         Organizer intake
+│   │   │   │   └── donate/           #   /donate            (via next.config rewrites) Interac e-transfer donation info
+│   │   │   ├── tasks/                # /tasks               Public board of tasks to pick up + apply
+│   │   │   ├── legal/                # /legal               Legal documents (shared layout)
+│   │   │   │   ├── terms-of-service/ #   /terms-of-service
+│   │   │   │   ├── privacy-policy/   #   /privacy-policy
+│   │   │   │   └── code-of-conduct/  #   /code-of-conduct
+│   │   │   └── resources/            # /resources
+│   │   │       ├── media-kit/        #   /resources/media-kit     Brand assets + fast facts
+│   │   │       └── design-system/    #   /resources/design-system  Brand guidelines — design tokens & component reference
+│   │   ├── admin/                    # /admin               Organizer back office (Supabase auth)
+│   │   │   ├── layout.tsx            # Admin chrome + auth gate
+│   │   │   ├── login/                #   /admin/login       Sign in with Slack
+│   │   │   └── tasks/                #   /admin/tasks       Manage tasks + applicants
+│   │   ├── api/health/               # /api/health          Database health check + Supabase keepalive
+│   │   ├── auth/callback/            #   /auth/callback     Slack OAuth callback
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── layout/                   # Header, Footer
+│   │   ├── ui/                       # Reusable UI (buttons, cards, sections, etc.)
+│   │   ├── contribution/             # Public contribution-board UI
+│   │   ├── admin/                    # Admin back-office UI
+│   │   └── auth/                     # Admin login form
+│   ├── constants/                    # Structured data (events, sponsors, board vocabulary)
+│   ├── hooks/                        # Reusable React hooks (useMutation)
+│   ├── utils/                        # Helpers (theme, Supabase clients)
+│   ├── proxy.ts                      # Admin session refresh + route guard
+│   ├── public/                       # Static assets (images, downloads, social media dumps)
+│   ├── assets/fonts/                 # Build-only files, not served (OG image title font)
+│   ├── next.config.ts
+│   └── tsconfig.json
+├── apps/scraper/                     # @techtank/scraper — Luma + Instagram CLI scrapers
+│   └── src/
+│       ├── luma/                     # Luma archive scraper
+│       └── instagram/                # Instagram Graph API scraper
+├── packages/shared/                  # @techtank/shared — shared schemas, visibility rules, retention helpers, types
+│   └── src/
+│       ├── luma/                     # Luma API schemas, visibility rules, LumaEvent type
+│       └── instagram/                # Instagram post types and media retention helpers
+├── db/                               # Supabase — config, migrations, seed
+├── docs/prd/                         # Product requirements pipeline (01-brief → 06-plan)
+├── .agents/skills/                   # Vendored house-standard skills (copied, portable)
+├── .claude/skills/                   # Same skills (symlinked to .agents/skills/)
+└── pnpm-workspace.yaml
 ```
 
 See [`docs/prd/03-solution.md`](./docs/prd/03-solution.md) for the full route map and
@@ -232,9 +240,9 @@ design tokens, architecture, and the delivery plan.
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com/). Search engine indexing is
+The site deploys to [Vercel](https://vercel.com/) with the Vercel project Root Directory set to `apps/web`. Search engine indexing is
 enabled site-wide via the `robots` metadata in
-[`app/layout.tsx`](./app/layout.tsx).
+[`apps/web/app/layout.tsx`](./apps/web/app/layout.tsx).
 
 ### Deploying the backend
 
@@ -260,7 +268,7 @@ line: applications still record, but **nobody is told about them**.
 
 Free-tier Supabase projects pause after a week of low database activity.
 [`.github/workflows/supabase-keepalive.yml`](./.github/workflows/supabase-keepalive.yml)
-pings `GET /api/health` (`app/api/health/route.ts`) twice daily (and on manual
+pings `GET /api/health` (`apps/web/app/api/health/route.ts`) twice daily (and on manual
 `workflow_dispatch`). The route runs an uncached anonymous `SELECT` against
 `contribution_tasks` using Vercel's production Supabase env vars, so no extra
 GitHub Actions secrets are required. If a scheduled run fails, the workflow
