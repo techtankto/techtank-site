@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -10,7 +11,8 @@ import { JoinDropdown } from "@/components/ui/join-dropdown";
 import { QrDialog } from "@/components/ui/qr-dialog";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useAppStore } from "@/stores/app-state";
-import { cn } from "@/utils/theme";
+import { cn, cva } from "@/utils/theme";
+import { Dialog } from "@/components/ui/dialog";
 
 type NavItem = {
   name: string;
@@ -32,6 +34,40 @@ const navigation: NavItem[] = [
 
 const visibleNavigation = navigation.filter((item) => !item.disabled);
 
+const logoDownloadItems = [
+  {
+    fileName: "techktank-logo-light.svg",
+    label: "Light mode logo (SVG)",
+    href: "/images/logos/light.svg",
+  },
+  {
+    fileName: "techktank-logo-light.png",
+    label: "Light mode logo (PNG)",
+    href: "/images/logos/light.png",
+  },
+  {
+    fileName: "techktank-logo-dark.svg",
+    label: "Dark mode logo (SVG)",
+    href: "/images/logos/dark.svg",
+  },
+  {
+    fileName: "techktank-logo-dark.png",
+    label: "Dark mode logo (PNG)",
+    href: "/images/logos/dark.png",
+  },
+  {
+    fileName: "techktank-icon.svg",
+    label: "Icon (SVG)",
+    href: "/images/logos/icon.svg",
+  },
+];
+
+const styles = {
+  brandDialogLink: cva(
+    "text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  ),
+};
+
 // Active for the item's own page and everything under it, e.g. About for /about/team.
 function isActive(item: NavItem, pathname: string) {
   const prefixes = item.match ?? [item.href];
@@ -41,6 +77,14 @@ function isActive(item: NavItem, pathname: string) {
 export function Header() {
   const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu, setQrDialogOpen } = useAppStore();
   const pathname = usePathname();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  function onContextMenu(evt: ReactMouseEvent<HTMLElement>) {
+    evt.preventDefault();
+    evt.stopPropagation();
+
+    setIsDialogOpen(true);
+  }
 
   return (
     <header className="sticky top-0 z-50 h-18 w-full shrink-0 border-b border-border bg-background/80 backdrop-blur-xl">
@@ -54,7 +98,7 @@ export function Header() {
           Main
         </span>
         {/* Logo */}
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="flex items-center" onContextMenu={onContextMenu}>
           <Image
             src="/images/logos/light.svg"
             alt="TechTank TO"
@@ -72,6 +116,25 @@ export function Header() {
             priority
           />
         </Link>
+        <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)} title="Need our logo?">
+          <ul className="list-inside list-disc space-y-2">
+            <p>Download one of the version below:</p>
+            {logoDownloadItems.map(({ label, href, fileName }) => (
+              <li key={href}>
+                <a href={href} download={fileName} className={styles.brandDialogLink()}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p>
+            Or go to our{" "}
+            <Link href="/resources/media-kit" className={styles.brandDialogLink()}>
+              Resources Page
+            </Link>
+          </p>
+        </Dialog>
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex lg:items-center lg:gap-1">
