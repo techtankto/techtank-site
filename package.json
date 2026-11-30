@@ -25,7 +25,7 @@
     "db:reset": "supabase db reset --workdir db",
     "format": "oxfmt .",
     "lint": "oxlint .",
-    "test": "pnpm -r test",
+    "test": "pnpm -r --no-sort test",
     "scrape:instagram": "pnpm --filter @techtank/scraper scrape:instagram",
     "scrape:luma": "pnpm --filter @techtank/scraper scrape:luma",
     "prepare": "husky"

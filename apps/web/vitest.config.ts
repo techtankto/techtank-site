@@ -7,4 +7,5 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./"),
     },
   },
+  test: { pool: "threads", isolate: false },
 });
