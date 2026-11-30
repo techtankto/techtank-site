@@ -1,8 +1,7 @@
 import { rename, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join, resolve } from "node:path";
-import type { LumaEvent } from "./types";
-import type { LumaApiEvent } from "./schema";
+import type { LumaApiEvent, LumaEvent } from "@techtank/shared/luma";
 import { fetchPastEvents, type LumaConfig } from "./luma-api";
 import { transformEvent, type TransformResult } from "./transform";
 import { assertNoShrink, upsertById } from "./merge";

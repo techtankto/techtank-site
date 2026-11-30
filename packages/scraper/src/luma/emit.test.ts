@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { renderGeneratedFile, sortByStart } from "./emit";
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 const lumaEvent = (start_at: string, title = start_at): LumaEvent => ({
   title,

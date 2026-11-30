@@ -46,7 +46,6 @@ shell modules isolate the network, filesystem, and ffmpeg behind injected deps.
 | `keys.ts`             | Derive the `YYYY-MM-DD-<shortcode>` record key                 | pure  |
 | `transform.ts`        | API node → `InstagramPost` + download list (expands carousels) | pure  |
 | `merge.ts`            | Upsert by key + never-shrink guard                             | pure  |
-| `retention.ts`        | Compute the retained set and what to download or prune         | pure  |
 | `emit.ts`             | Render the generated `.ts` data file                           | pure  |
 | `report.ts`           | Format the run summary                                         | pure  |
 | `graph-api.ts`        | Fetch a page of media                                          | shell |

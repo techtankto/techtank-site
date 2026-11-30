@@ -1,4 +1,4 @@
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 interface IncomingEvent {
   key: string;

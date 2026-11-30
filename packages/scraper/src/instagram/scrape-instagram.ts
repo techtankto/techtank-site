@@ -1,13 +1,12 @@
 ﻿import { rename, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join, resolve } from "node:path";
-import type { InstagramPost } from "./types";
+import { computeRetainedKeys, planRetention, type InstagramPost } from "@techtank/shared/instagram";
 import type { GraphConfig } from "./graph-api";
 import { fetchMediaPage, fetchRecentMedia } from "./graph-api";
 import type { MediaNode, MediaResponse } from "./schema";
 import { transformNode, type TransformResult } from "./transform";
 import { assertNoShrink, upsertByKey } from "./merge";
-import { computeRetainedKeys, planRetention } from "./retention";
 import { renderGeneratedFile } from "./emit";
 import { formatRunReport, type FailedPost } from "./report";
 import { isFfmpegAvailable, processPostDownloads, removeMediaDirs } from "./media";

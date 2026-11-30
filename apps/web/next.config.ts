@@ -18,7 +18,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  transpilePackages: ["@techtank/scraper"],
+  transpilePackages: ["@techtank/shared"],
   experimental: {
     optimizePackageImports: ["lucide-react"],
     useTypeScriptCli: true,

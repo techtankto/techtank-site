@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { loadConfig, run, transformNodes } from "./scrape-instagram";
 import type { MediaNode, MediaResponse } from "./schema";
-import type { InstagramPost } from "./types";
+import type { InstagramPost } from "@techtank/shared/instagram";
 
 const node = (over: Partial<MediaNode> = {}): MediaNode => ({
   id: "1",

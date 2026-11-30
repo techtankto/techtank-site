@@ -5,10 +5,6 @@
   "description": "Luma and Instagram content scrapers for TechTank TO",
   "type": "module",
   "sideEffects": false,
-  "exports": {
-    "./luma": "./src/luma/index.ts",
-    "./instagram": "./src/instagram/index.ts"
-  },
   "scripts": {
     "scrape:instagram": "tsx --env-file-if-exists=../../apps/web/.env.local --env-file-if-exists=../../.env.local src/instagram/scrape-instagram.ts",
     "scrape:luma": "tsx --env-file-if-exists=../../apps/web/.env.local --env-file-if-exists=../../.env.local src/luma/scrape-luma.ts",
@@ -16,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@techtank/shared": "workspace:*",
     "oxfmt": "^0.73.0",
     "zod": "^4.6.5"
   },

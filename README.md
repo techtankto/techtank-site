@@ -5,7 +5,7 @@ Toronto's volunteer-run tech community website. The redesign moves away from a
 flat "link-tree" layout toward a conversion-oriented onboarding hub that funnels
 visitors into specific roles — attendee, speaker, host, sponsor, or organizer.
 
-Specs live in [`docs/prd/`](./docs/prd/); the Next.js site lives in [`apps/web/`](./apps/web) and the scrapers live in [`packages/scraper/`](./packages/scraper).
+Specs live in [`docs/prd/`](./docs/prd/); the Next.js site lives in [`apps/web/`](./apps/web), the scrapers live in [`packages/scraper/`](./packages/scraper), and shared schemas and types live in [`packages/shared/`](./packages/shared).
 The initial UI scaffold was generated from the PRD via v0 —
 [original prompt and generation](https://v0.app/chat/website-generation-from-prd-eLek8w4RJMh).
 
@@ -172,7 +172,7 @@ See [`AGENTS.md`](./AGENTS.md) for the backend conventions.
 
 ## Project structure
 
-The tree below doubles as a route map: the repo is a pnpm workspace monorepo with the Next.js site in `apps/web/` and the Luma and Instagram scrapers in `packages/scraper/`. Each directory under `apps/web/app/` is a route, annotated with its purpose. Folders in parentheses (e.g. `(site)`) are route groups: they scope a shared layout without adding a URL segment.
+The tree below doubles as a route map: the repo is a pnpm workspace monorepo with the Next.js site in `apps/web/`, the scrapers in `packages/scraper/`, and shared schemas and types in `packages/shared/`. Each directory under `apps/web/app/` is a route, annotated with its purpose. Folders in parentheses (e.g. `(site)`) are route groups: they scope a shared layout without adding a URL segment.
 
 ```
 .
@@ -219,10 +219,14 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   ├── assets/fonts/                 # Build-only files, not served (OG image title font)
 │   ├── next.config.ts
 │   └── tsconfig.json
-├── packages/scraper/                 # @techtank/scraper — Luma + Instagram scrapers and shared schemas
+├── packages/scraper/                 # @techtank/scraper — Luma + Instagram CLI scrapers
 │   └── src/
-│       ├── luma/                     # Luma archive scraper, API schemas, visibility rules
-│       └── instagram/                # Instagram Graph API scraper and retention logic
+│       ├── luma/                     # Luma archive scraper
+│       └── instagram/                # Instagram Graph API scraper
+├── packages/shared/                  # @techtank/shared — shared schemas, visibility rules, retention helpers, types
+│   └── src/
+│       ├── luma/                     # Luma API schemas, visibility rules, LumaEvent type
+│       └── instagram/                # Instagram post types and media retention helpers
 ├── db/                               # Supabase — config, migrations, seed
 ├── docs/prd/                         # Product requirements pipeline (01-brief → 06-plan)
 ├── .agents/skills/                   # Vendored house-standard skills (copied, portable)

@@ -1,4 +1,4 @@
-﻿import type { InstagramPost } from "@techtank/scraper/instagram";
+﻿import type { InstagramPost } from "@techtank/shared/instagram";
 import { generatedPosts } from "./instagram-posts.generated";
 import { featuredKeys } from "./instagram-featured";
 

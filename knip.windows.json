@@ -18,6 +18,9 @@
     },
     "packages/scraper": {
       "ignore": ["src/**/*.ts"]
+    },
+    "packages/shared": {
+      "ignore": ["src/**/*.ts"]
     }
   }
 }

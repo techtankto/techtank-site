@@ -1,6 +1,4 @@
-import type { LumaEvent } from "./types";
-import type { LumaApiEvent } from "./schema";
-import { isLocationPublic, isOnlineEvent } from "./visibility";
+import { isLocationPublic, isOnlineEvent, type LumaApiEvent, type LumaEvent } from "@techtank/shared/luma";
 
 // A cover the shell must fetch and write under public/.
 export interface Download {

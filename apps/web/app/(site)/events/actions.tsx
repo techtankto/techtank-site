@@ -13,7 +13,7 @@ import {
   lumaGuestListPageSchema,
   type LumaApiEvent,
   type LumaApiGuest,
-} from "@techtank/scraper/luma";
+} from "@techtank/shared/luma";
 import { inferTags } from "@/utils/luma/tags";
 
 const LUMA_CALENDAR_ID = process.env.LUMA_CALENDAR_ID;

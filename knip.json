@@ -8,6 +8,7 @@
     "apps/web": {
       "ignore": ["components/ui/example.tsx"]
     },
-    "packages/scraper": {}
+    "packages/scraper": {},
+    "packages/shared": {}
   }
 }

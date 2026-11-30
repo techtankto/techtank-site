@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { formatGeneratedFile, loadFormatOptions } from "./format";
 import { renderGeneratedFile } from "./emit";
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 // Runs against the real repo config, so a change to .oxfmtrc.json is picked up.
 const root = resolve(import.meta.dirname, "../../../..");

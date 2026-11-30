@@ -9,6 +9,7 @@ updates:
       - "/"
       - "/apps/web"
       - "/packages/scraper"
+      - "/packages/shared"
     schedule:
       interval: "monthly"
     cooldown:

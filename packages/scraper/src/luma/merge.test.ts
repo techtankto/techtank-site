@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { assertNoShrink, upsertById } from "./merge";
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 const lumaEvent = (title: string): LumaEvent => ({
   title,

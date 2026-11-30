@@ -30,7 +30,7 @@ Luma API (all pages before now) → Zod validate → transform to LumaEvent
   cover and surfaced in the run summary; the next run retries it.
 - **No guests-only addresses.** An event whose location Luma limits to
   registered guests is archived with `location: null`, using the same rule as
-  the live fetch (`visibility.ts`). Private events are archived:
+  the live fetch (`@techtank/shared/luma`). Private events are archived:
   once an event has happened, listing it does no harm.
 - **Output is already formatted.** The generated file goes through oxfmt with
   the repo's `.oxfmtrc.json` before it's written, so it passes CI's format
@@ -54,9 +54,8 @@ shell modules isolate the network and filesystem behind injected deps.
 | `media.ts`       | Download covers, sandboxed to `public/`   | shell |
 | `scrape-luma.ts` | Orchestrate the run; CLI entry point      | shell |
 
-The API schemas (`schema.ts`) and visibility rules (`visibility.ts`) are exported
-from `@techtank/scraper/luma` so the runtime fetch validates and filters events
-the same way.
+The API schemas and visibility rules live in `@techtank/shared/luma` so the
+scraper and runtime fetch validate and filter events the same way.
 
 ## Prerequisites
 

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { loadConfig, run, transformEvents } from "./scrape-luma";
 import { apiEvent } from "./fixtures";
 import type { MediaDeps } from "./media";
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 const COVER = "https://images.lumacdn.com/event-covers/ab/cover.png";
 

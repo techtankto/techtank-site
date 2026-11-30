@@ -1,4 +1,4 @@
-import type { LumaApiEvent } from "./schema";
+import type { LumaApiEvent } from "@techtank/shared/luma";
 
 // Shared test fixture. Lives outside the *.test.ts files because importing a
 // test file from another one re-registers (and re-runs) its tests.

@@ -4,7 +4,7 @@ import {
   lumaEventListPageSchema,
   type LumaApiEvent,
   type LumaEventListPage,
-} from "./schema";
+} from "@techtank/shared/luma";
 
 export interface LumaConfig {
   apiKey: string;

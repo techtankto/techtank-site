@@ -1,4 +1,4 @@
-import type { LumaEvent } from "@techtank/scraper/luma";
+import type { LumaEvent } from "@techtank/shared/luma";
 import type { Event } from "@/types/event";
 import { inferTags } from "@/utils/luma/tags";
 import { generatedLumaEvents } from "./luma-events.generated";

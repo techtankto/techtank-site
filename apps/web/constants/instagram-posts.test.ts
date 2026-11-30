@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { computeRetainedKeys, planRetention } from "@techtank/scraper/instagram";
+import { computeRetainedKeys, planRetention } from "@techtank/shared/instagram";
 import { describe, expect, test } from "vitest";
 import { featuredKeys } from "./instagram-featured";
 import { pinnedKeys } from "./instagram-pins";

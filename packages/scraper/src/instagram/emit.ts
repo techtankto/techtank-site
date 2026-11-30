@@ -1,4 +1,4 @@
-﻿import type { InstagramPost } from "./types";
+﻿import type { InstagramPost } from "@techtank/shared/instagram";
 
 // Sort by key so the generated file has a stable order and scrape runs produce
 // minimal, reviewable diffs.

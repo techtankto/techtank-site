@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { renderGeneratedFile, sortByKey } from "./emit";
-import type { InstagramPost } from "./types";
+import type { InstagramPost } from "@techtank/shared/instagram";
 
 const post = (caption: string): InstagramPost => ({
   caption,

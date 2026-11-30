@@ -1,4 +1,4 @@
-﻿import type { InstagramPost, InstagramPostMedia } from "./types";
+﻿import type { InstagramPost, InstagramPostMedia } from "@techtank/shared/instagram";
 import type { MediaNode } from "./schema";
 import {
   deriveKey,

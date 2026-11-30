@@ -1,4 +1,4 @@
-﻿import type { InstagramPost } from "./types";
+﻿import type { InstagramPost } from "@techtank/shared/instagram";
 
 interface IncomingPost {
   key: string;

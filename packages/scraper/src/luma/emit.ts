@@ -1,4 +1,4 @@
-import type { LumaEvent } from "./types";
+import type { LumaEvent } from "@techtank/shared/luma";
 
 // Newest first, id as a tiebreak, so the generated file reads like the
 // archive and scrape runs produce minimal, reviewable diffs.
