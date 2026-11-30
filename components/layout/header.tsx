@@ -87,6 +87,10 @@ export function Header() {
     setIsDialogOpen(true);
   }
 
+  function onDialogClose() {
+    setIsDialogOpen(false);
+  }
+
   return (
     <header className="sticky top-0 z-50 h-18 w-full shrink-0 border-b border-border bg-background/80 backdrop-blur-xl">
       {/* Named to tell it apart from the section sub-nav below. DOM text (translation
@@ -117,12 +121,7 @@ export function Header() {
             priority
           />
         </Link>
-        <Dialog
-          open={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
-          title="Need our logo?"
-          className={styles.brandDialog()}
-        >
+        <Dialog open={isDialogOpen} onClose={onDialogClose} title="Need our logo?" className={styles.brandDialog()}>
           <p>Download one of the version below:</p>
           <ul className={styles.brandButtonList()}>
             {logoDownloadItems.map(({ label, href, fileName }) => (
@@ -140,14 +139,14 @@ export function Header() {
           <p>Or go to one of the resources pages below:</p>
 
           <div className={styles.brandButtonList()}>
-            <Button variant="outline" size="sm" asChild>
+            <Button variant="outline" size="sm" asChild onClick={onDialogClose}>
               <Link href="/resources/media-kit">
                 <Gift className={styles.leadingIcon()} aria-hidden="true" />
                 Media Kit
               </Link>
             </Button>
 
-            <Button variant="outline" size="sm" asChild>
+            <Button variant="outline" size="sm" asChild onClick={onDialogClose}>
               <Link href="/resources/design-system">
                 <Palette className={styles.leadingIcon()} aria-hidden="true" />
                 Design System
