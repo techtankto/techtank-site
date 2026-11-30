@@ -52,7 +52,7 @@ the fix. To skip the hook in a pinch, commit with `--no-verify`; CI still runs e
 ## Curating events
 
 Past Luma events reach the site through the scraped archive (`pnpm scrape:luma`, see
-[packages/scraper/src/luma/README.md](packages/scraper/src/luma/README.md)). To add what Luma doesn't know about (a pitch,
+[apps/scraper/src/luma/README.md](apps/scraper/src/luma/README.md)). To add what Luma doesn't know about (a pitch,
 speakers, a recording, photos, slides):
 
 - **Archived Luma events:** add an entry to `apps/web/constants/luma-event-extras.ts`, keyed by the event's

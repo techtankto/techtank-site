@@ -18,7 +18,7 @@ way, what a design token replaced), not as a spec to keep in sync.
 House standards live in the vendored skills and load via skill discovery; see
 §House standards. This repo is a pnpm workspace monorepo: the Next.js site lives
 in `apps/web/` (`app/`, `components/`, `constants/`, `public/`), the Luma and
-Instagram scrapers live in `packages/scraper/`, and shared schemas, rules, and
+Instagram scrapers live in `apps/scraper/`, and shared schemas, rules, and
 types live in `packages/shared/`. The initial UI scaffold was
 generated from the prior PRD via
 [v0](https://v0.app/chat/website-generation-from-prd-eLek8w4RJMh).
@@ -33,7 +33,7 @@ For developer-facing setup (scripts, directory tree, route map), see
 ├── AGENTS.md              # Primary agent context
 ├── CLAUDE.md              # Claude Code stub that includes AGENTS.md
 ├── apps/web/              # @techtank/web (Next.js App Router site)
-├── packages/scraper/      # @techtank/scraper (Luma + Instagram scrapers)
+├── apps/scraper/          # @techtank/scraper (Luma + Instagram scrapers)
 ├── packages/shared/       # @techtank/shared (shared schemas, rules, types)
 ├── db/                    # Supabase config, migrations, seed
 ├── .agents/skills/        # vendored house-standard skills (copied, portable)

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // Luma public API (https://docs.luma.com/reference). Shared by the runtime
 // fetch in apps/web/app/(site)/events/actions.tsx and the archive scraper in
-// packages/scraper/src/luma/, so both validate the same payload shape.
+// apps/scraper/src/luma/, so both validate the same payload shape.
 
 export const LUMA_API_BASE_URL = "https://public-api.luma.com";
 export const EVENT_LIST_ENDPOINT = "/v1/calendars/events/list";

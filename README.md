@@ -5,7 +5,7 @@ Toronto's volunteer-run tech community website. The redesign moves away from a
 flat "link-tree" layout toward a conversion-oriented onboarding hub that funnels
 visitors into specific roles — attendee, speaker, host, sponsor, or organizer.
 
-Specs live in [`docs/prd/`](./docs/prd/); the Next.js site lives in [`apps/web/`](./apps/web), the scrapers live in [`packages/scraper/`](./packages/scraper), and shared schemas and types live in [`packages/shared/`](./packages/shared).
+Specs live in [`docs/prd/`](./docs/prd/); the Next.js site lives in [`apps/web/`](./apps/web), the scrapers live in [`apps/scraper/`](./apps/scraper), and shared schemas and types live in [`packages/shared/`](./packages/shared).
 The initial UI scaffold was generated from the PRD via v0 —
 [original prompt and generation](https://v0.app/chat/website-generation-from-prd-eLek8w4RJMh).
 
@@ -45,7 +45,7 @@ Some features require environment variables to function correctly. Copy `apps/we
 | ------------------ | --------------------------------------------------------------------------------------------------- |
 | `LUMA_CALENDAR_ID` | The Luma calendar ID (e.g. `cal-...`) used to fetch upcoming and past events on the `/events` page. |
 
-See `packages/scraper/src/instagram/README.md` and `packages/scraper/src/luma/README.md` for scraper environment variables.
+See `apps/scraper/src/instagram/README.md` and `apps/scraper/src/luma/README.md` for scraper environment variables.
 
 ### Scripts
 
@@ -172,7 +172,7 @@ See [`AGENTS.md`](./AGENTS.md) for the backend conventions.
 
 ## Project structure
 
-The tree below doubles as a route map: the repo is a pnpm workspace monorepo with the Next.js site in `apps/web/`, the scrapers in `packages/scraper/`, and shared schemas and types in `packages/shared/`. Each directory under `apps/web/app/` is a route, annotated with its purpose. Folders in parentheses (e.g. `(site)`) are route groups: they scope a shared layout without adding a URL segment.
+The tree below doubles as a route map: the repo is a pnpm workspace monorepo with the Next.js site in `apps/web/`, the scrapers in `apps/scraper/`, and shared schemas and types in `packages/shared/`. Each directory under `apps/web/app/` is a route, annotated with its purpose. Folders in parentheses (e.g. `(site)`) are route groups: they scope a shared layout without adding a URL segment.
 
 ```
 .
@@ -219,7 +219,7 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   ├── assets/fonts/                 # Build-only files, not served (OG image title font)
 │   ├── next.config.ts
 │   └── tsconfig.json
-├── packages/scraper/                 # @techtank/scraper — Luma + Instagram CLI scrapers
+├── apps/scraper/                     # @techtank/scraper — Luma + Instagram CLI scrapers
 │   └── src/
 │       ├── luma/                     # Luma archive scraper
 │       └── instagram/                # Instagram Graph API scraper

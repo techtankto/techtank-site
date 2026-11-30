@@ -16,7 +16,7 @@
         "utils/**/*.ts"
       ]
     },
-    "packages/scraper": {
+    "apps/scraper": {
       "ignore": ["src/**/*.ts"]
     },
     "packages/shared": {

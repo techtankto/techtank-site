@@ -8,7 +8,7 @@ updates:
     directories:
       - "/"
       - "/apps/web"
-      - "/packages/scraper"
+      - "/apps/scraper"
       - "/packages/shared"
     schedule:
       interval: "monthly"
