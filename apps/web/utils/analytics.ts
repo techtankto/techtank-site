@@ -1,3 +1,5 @@
+"use client";
+
 import type { PostHog } from "posthog-js";
 
 const MAX_PENDING_EVENTS = 25;
