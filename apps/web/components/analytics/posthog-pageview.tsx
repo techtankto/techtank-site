@@ -1,22 +1,21 @@
-﻿"use client";
+"use client";
 
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { usePostHog } from "posthog-js/react";
+import { trackEvent } from "@/utils/analytics";
 
 function PostHogPageviewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const posthog = usePostHog();
 
   useEffect(() => {
-    if (!pathname || !posthog) return;
+    if (!pathname) return;
 
     const query = searchParams.toString();
-    posthog.capture("$pageview", {
+    trackEvent("$pageview", {
       $current_url: query ? `${window.origin}${pathname}?${query}` : `${window.origin}${pathname}`,
     });
-  }, [pathname, searchParams, posthog]);
+  }, [pathname, searchParams]);
 
   return null;
 }
