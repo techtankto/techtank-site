@@ -7,21 +7,23 @@ import {
   parseFlagOverridesCookie,
   type FeatureFlagKey,
 } from "@/constants/flags";
+import { getFeatureDefaults } from "@/utils/flags";
 
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
-export async function setFeatureFlagOverride(key: FeatureFlagKey, value: boolean | null): Promise<void> {
+export async function toggleFeatureFlag(key: FeatureFlagKey, nextValue: boolean): Promise<void> {
   if (!isFeatureFlagKey(key)) {
     throw new Error(`Unknown feature flag: ${String(key)}`);
   }
 
+  const defaults = getFeatureDefaults();
   const cookieStore = await cookies();
   const overrides = parseFlagOverridesCookie(cookieStore.get(FEATURE_FLAGS_COOKIE)?.value);
 
-  if (value === null) {
+  if (nextValue === defaults[key]) {
     delete overrides[key];
   } else {
-    overrides[key] = value;
+    overrides[key] = nextValue;
   }
 
   if (Object.keys(overrides).length === 0) {

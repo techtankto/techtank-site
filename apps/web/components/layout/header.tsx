@@ -10,7 +10,7 @@ import { SlackIcon } from "@/components/ui/icons";
 import { JoinDropdown } from "@/components/ui/join-dropdown";
 import { QrDialog } from "@/components/ui/qr-dialog";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { useFeatureFlag } from "@/components/flags/flags-provider";
+import { useFeatureFlags } from "@/components/flags/flags-provider";
 import type { FeatureFlagKey } from "@/constants/flags";
 import { useAppStore } from "@/stores/app-state";
 import { cn, cva } from "@/utils/theme";
@@ -78,8 +78,8 @@ function isActive(item: NavItem, pathname: string) {
 export function Header() {
   const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu, setQrDialogOpen } = useAppStore();
   const pathname = usePathname();
-  const pickATaskEnabled = useFeatureFlag("pickATask");
-  const visibleNavigation = navigation.filter((item) => !item.flag || (item.flag === "pickATask" && pickATaskEnabled));
+  const flags = useFeatureFlags();
+  const visibleNavigation = navigation.filter((item) => !item.flag || flags[item.flag]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   function onContextMenu(evt: ReactMouseEvent<HTMLElement>) {

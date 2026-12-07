@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { FeatureFlagKey, FeatureFlags } from "@/constants/flags";
+import type { FeatureFlags } from "@/constants/flags";
 
 const FeatureFlagsContext = createContext<FeatureFlags | null>(null);
 
@@ -9,10 +9,10 @@ export function FeatureFlagsProvider({ flags, children }: { flags: FeatureFlags;
   return <FeatureFlagsContext.Provider value={flags}>{children}</FeatureFlagsContext.Provider>;
 }
 
-export function useFeatureFlag(key: FeatureFlagKey): boolean {
+export function useFeatureFlags(): FeatureFlags {
   const flags = useContext(FeatureFlagsContext);
   if (!flags) {
-    throw new Error("useFeatureFlag must be used within a FeatureFlagsProvider");
+    throw new Error("useFeatureFlags must be used within a FeatureFlagsProvider");
   }
-  return flags[key];
+  return flags;
 }

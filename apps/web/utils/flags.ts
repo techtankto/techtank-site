@@ -9,7 +9,7 @@ import {
   type FeatureFlags,
 } from "@/constants/flags";
 
-function getEnvDefaults(): FeatureFlags {
+export function getFeatureDefaults(): FeatureFlags {
   const resolved = {} as FeatureFlags;
   for (const key of Object.keys(FEATURE_FLAGS) as FeatureFlagKey[]) {
     const def = FEATURE_FLAGS[key];
@@ -25,7 +25,7 @@ export const getFeatureFlagState = cache(
     defaults: FeatureFlags;
     overrides: FeatureFlagOverrides;
   }> => {
-    const defaults = getEnvDefaults();
+    const defaults = getFeatureDefaults();
     const cookieStore = await cookies();
     const overrides = parseFlagOverridesCookie(cookieStore.get(FEATURE_FLAGS_COOKIE)?.value);
 
