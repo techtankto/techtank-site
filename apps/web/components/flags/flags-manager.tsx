@@ -36,13 +36,7 @@ export function FlagsManager({ defaults, overrides }: FlagsManagerProps) {
           const labelId = `flag-label-${key}`;
 
           return (
-            <li
-              key={key}
-              className={cn(
-                "flex items-center justify-between gap-6 p-6 transition-colors",
-                isOverridden && "bg-accent/50",
-              )}
-            >
+            <li key={key} className={cn("flex items-center justify-between gap-6 p-6", isOverridden && "bg-accent/50")}>
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5">
                   <span id={labelId} className="font-display text-base font-semibold text-foreground">
@@ -66,14 +60,14 @@ export function FlagsManager({ defaults, overrides }: FlagsManagerProps) {
                   aria-checked={active}
                   aria-labelledby={labelId}
                   className={cn(
-                    "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
+                    "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
                     active ? "bg-primary" : "bg-foreground/20",
                   )}
                 >
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none size-5 rounded-full shadow-sm transition-transform",
+                      "pointer-events-none size-5 rounded-full shadow-sm",
                       active ? "translate-x-5 bg-primary-foreground" : "translate-x-0 bg-white",
                     )}
                   />
