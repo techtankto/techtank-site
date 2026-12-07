@@ -1,7 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FEATURE_FLAGS, type FeatureFlagKey, type FeatureFlagOverrides, type FeatureFlags } from "@/constants/flags";
+import { FEATURE_FLAGS, FEATURE_FLAG_KEYS, type FeatureFlagOverrides, type FeatureFlags } from "@/constants/flags";
 import { cn } from "@/utils/theme";
 
 interface FlagsManagerProps {
@@ -10,7 +10,6 @@ interface FlagsManagerProps {
 }
 
 export function FlagsManager({ defaults, overrides }: FlagsManagerProps) {
-  const keys = Object.keys(FEATURE_FLAGS) as FeatureFlagKey[];
   const hasAnyOverride = Object.keys(overrides).length > 0;
 
   return (
@@ -30,7 +29,7 @@ export function FlagsManager({ defaults, overrides }: FlagsManagerProps) {
       </div>
 
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-        {keys.map((key) => {
+        {FEATURE_FLAG_KEYS.map((key) => {
           const def = FEATURE_FLAGS[key];
           const isOverridden = overrides[key] !== undefined;
           const active = isOverridden ? Boolean(overrides[key]) : defaults[key];

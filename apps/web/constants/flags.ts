@@ -19,7 +19,7 @@ export const FEATURE_FLAGS = {
     envVar: "NEXT_PUBLIC_FEATURE_PICK_A_TASK",
     defaultValue: false,
   },
-} as const satisfies Record<string, FeatureFlagDefinition>;
+} satisfies Record<string, FeatureFlagDefinition>;
 
 export type FeatureFlagKey = keyof typeof FEATURE_FLAGS;
 export type FeatureFlags = Record<FeatureFlagKey, boolean>;
@@ -30,6 +30,8 @@ export const FEATURE_FLAGS_COOKIE = "tt_flags";
 export function isFeatureFlagKey(key: string): key is FeatureFlagKey {
   return Object.hasOwn(FEATURE_FLAGS, key);
 }
+
+export const FEATURE_FLAG_KEYS: readonly FeatureFlagKey[] = Object.keys(FEATURE_FLAGS).filter(isFeatureFlagKey);
 
 export function parseFlagOverridesCookie(rawValue: string | undefined): FeatureFlagOverrides {
   if (!rawValue) return {};

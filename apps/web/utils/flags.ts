@@ -2,6 +2,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import {
   FEATURE_FLAGS,
+  FEATURE_FLAG_KEYS,
   FEATURE_FLAGS_COOKIE,
   parseFlagOverridesCookie,
   type FeatureFlagKey,
@@ -9,14 +10,15 @@ import {
   type FeatureFlags,
 } from "@/constants/flags";
 
+function resolveEnvFlag(envVar: string, fallback: boolean): boolean {
+  const envValue = process.env[envVar];
+  return envValue !== undefined ? envValue === "true" : fallback;
+}
+
 export function getFeatureDefaults(): FeatureFlags {
-  const resolved = {} as FeatureFlags;
-  for (const key of Object.keys(FEATURE_FLAGS) as FeatureFlagKey[]) {
-    const def = FEATURE_FLAGS[key];
-    const envValue = process.env[def.envVar];
-    resolved[key] = envValue !== undefined ? envValue === "true" : def.defaultValue;
-  }
-  return resolved;
+  return {
+    pickATask: resolveEnvFlag(FEATURE_FLAGS.pickATask.envVar, FEATURE_FLAGS.pickATask.defaultValue),
+  };
 }
 
 export const getFeatureFlagState = cache(
@@ -29,8 +31,8 @@ export const getFeatureFlagState = cache(
     const cookieStore = await cookies();
     const overrides = parseFlagOverridesCookie(cookieStore.get(FEATURE_FLAGS_COOKIE)?.value);
 
-    const flags = { ...defaults };
-    for (const key of Object.keys(FEATURE_FLAGS) as FeatureFlagKey[]) {
+    const flags: FeatureFlags = { ...defaults };
+    for (const key of FEATURE_FLAG_KEYS) {
       const override = overrides[key];
       if (override !== undefined) {
         flags[key] = override;
