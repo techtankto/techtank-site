@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContributionTaskDetail } from "@/components/contribution/contribution-task-detail";
+import { isFeatureEnabled } from "@/utils/flags";
 import { getPublicContributionTask } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,10 @@ interface TaskPageProps {
 }
 
 export async function generateMetadata({ params }: TaskPageProps): Promise<Metadata> {
+  if (!(await isFeatureEnabled("pickATask"))) {
+    return { title: "Not found" };
+  }
+
   const { id } = await params;
   const task = await getPublicContributionTask(id);
 
@@ -26,6 +31,10 @@ export async function generateMetadata({ params }: TaskPageProps): Promise<Metad
 }
 
 export default async function TaskPage({ params }: TaskPageProps) {
+  if (!(await isFeatureEnabled("pickATask"))) {
+    notFound();
+  }
+
   const { id } = await params;
   const task = await getPublicContributionTask(id);
 

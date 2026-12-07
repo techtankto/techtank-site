@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Section } from "@/components/ui/section";
 import { ContributionBoard } from "@/components/contribution/contribution-board";
 import { ContributionBoardSkeleton } from "@/components/contribution/contribution-board-skeleton";
+import { isFeatureEnabled } from "@/utils/flags";
 import { getPublicContributionTasks } from "./actions";
 
 export const metadata: Metadata = {
@@ -27,7 +29,11 @@ async function TaskBoard() {
   return <ContributionBoard tasks={tasks} />;
 }
 
-export default function PickATaskPage() {
+export default async function PickATaskPage() {
+  if (!(await isFeatureEnabled("pickATask"))) {
+    notFound();
+  }
+
   return (
     <>
       {/* Hero */}
