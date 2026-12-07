@@ -7,9 +7,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { PostHogPageview } from "@/components/analytics/posthog-pageview";
+import { FeatureFlagsProvider } from "@/components/flags/flags-provider";
 import { CONTACT_EMAIL } from "@/constants/contact";
 import { SITE_URL } from "@/constants/site";
 import { getAllSocialLinks } from "@/constants/social-links";
+import { getFeatureFlags } from "@/utils/flags";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,24 +79,28 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const flags = await getFeatureFlags();
+
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} bg-background`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationJsonLd }} />
         <PostHogProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-            themes={[THEMES.LIGHT, THEMES.DARK]}
-          >
-            <PostHogPageview />
-            {children}
-            <Analytics />
-            <SpeedInsights />
-          </ThemeProvider>
+          <FeatureFlagsProvider flags={flags}>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+              themes={[THEMES.LIGHT, THEMES.DARK]}
+            >
+              <PostHogPageview />
+              {children}
+              <Analytics />
+              <SpeedInsights />
+            </ThemeProvider>
+          </FeatureFlagsProvider>
         </PostHogProvider>
       </body>
     </html>

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BRAND_ICONS } from "@/components/ui/icons";
 import { socialLinks } from "@/constants/social-links";
+import { isFeatureEnabled } from "@/utils/flags";
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -50,7 +51,9 @@ const whyGetInvolved = [
   },
 ];
 
-export default function GetInvolvedPage() {
+export default async function GetInvolvedPage() {
+  const pickATaskEnabled = await isFeatureEnabled("pickATask");
+
   return (
     <>
       {/* Hero */}
@@ -108,7 +111,7 @@ export default function GetInvolvedPage() {
       </Section>
 
       {/* Pick a Task teaser */}
-      {process.env.NEXT_PUBLIC_FEATURE_PICK_A_TASK === "true" && (
+      {pickATaskEnabled && (
         <Section>
           <div className="shadow-soft overflow-hidden rounded-3xl border border-border bg-card lg:grid lg:grid-cols-2">
             {/* Left: gradient panel with the pitch */}

@@ -10,6 +10,8 @@ import { SlackIcon } from "@/components/ui/icons";
 import { JoinDropdown } from "@/components/ui/join-dropdown";
 import { QrDialog } from "@/components/ui/qr-dialog";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useFeatureFlag } from "@/components/flags/flags-provider";
+import type { FeatureFlagKey } from "@/constants/flags";
 import { useAppStore } from "@/stores/app-state";
 import { cn, cva } from "@/utils/theme";
 import { Dialog } from "@/components/ui/dialog";
@@ -19,20 +21,18 @@ type NavItem = {
   href: string;
   /** Path prefixes of the section the item leads, which mark it active; defaults to `href`. */
   match?: string[];
-  disabled?: boolean;
+  flag?: FeatureFlagKey;
 };
 
 const navigation: NavItem[] = [
   { name: "About", href: "/about" },
   // /donate is rewritten to /get-involved/donate (next.config.ts), so the browser path never shows the section.
   { name: "Get Involved", href: "/get-involved", match: ["/get-involved", "/donate"] },
-  { name: "Pick a Task", href: "/tasks", disabled: process.env.NEXT_PUBLIC_FEATURE_PICK_A_TASK !== "true" },
+  { name: "Pick a Task", href: "/tasks", flag: "pickATask" },
   { name: "Events", href: "/events" },
   { name: "Resources", href: "/resources/media-kit", match: ["/resources"] },
   { name: "Code of Conduct", href: "/legal/code-of-conduct", match: ["/legal"] },
 ];
-
-const visibleNavigation = navigation.filter((item) => !item.disabled);
 
 const logoDownloadItems = [
   {
@@ -78,6 +78,8 @@ function isActive(item: NavItem, pathname: string) {
 export function Header() {
   const { mobileMenuOpen, setMobileMenuOpen, toggleMobileMenu, setQrDialogOpen } = useAppStore();
   const pathname = usePathname();
+  const pickATaskEnabled = useFeatureFlag("pickATask");
+  const visibleNavigation = navigation.filter((item) => !item.flag || (item.flag === "pickATask" && pickATaskEnabled));
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   function onContextMenu(evt: ReactMouseEvent<HTMLElement>) {
