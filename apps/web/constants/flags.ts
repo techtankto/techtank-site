@@ -9,11 +9,11 @@ interface FeatureFlagDefinition {
  * Central registry for website feature flags.
  *
  * Naming conventions:
- * - `redesign*`: temporary flags for incremental redesign rollout; remove after launch.
- * - Other keys: longer-lived feature toggles (e.g. `pickATask`).
+ * - `redesign_*`: temporary flags for incremental redesign rollout; remove after launch.
+ * - Other keys: snake_case feature toggles (e.g. `pick_a_task`).
  */
 export const FEATURE_FLAGS = {
-  pickATask: {
+  pick_a_task: {
     label: "Pick a Task",
     description: "Show the Pick a Task nav links, Get Involved teaser, and /tasks board.",
     envVar: "NEXT_PUBLIC_FEATURE_PICK_A_TASK",

@@ -17,7 +17,7 @@ function resolveEnvFlag(envVar: string, fallback: boolean): boolean {
 
 export function getFeatureDefaults(): FeatureFlags {
   return {
-    pickATask: resolveEnvFlag(FEATURE_FLAGS.pickATask.envVar, FEATURE_FLAGS.pickATask.defaultValue),
+    pick_a_task: resolveEnvFlag(FEATURE_FLAGS.pick_a_task.envVar, FEATURE_FLAGS.pick_a_task.defaultValue),
   };
 }
 

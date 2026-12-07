@@ -11,7 +11,7 @@ interface TaskPageProps {
 }
 
 export async function generateMetadata({ params }: TaskPageProps): Promise<Metadata> {
-  if (!(await isFeatureEnabled("pickATask"))) {
+  if (!(await isFeatureEnabled("pick_a_task"))) {
     return { title: "Not found" };
   }
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: TaskPageProps): Promise<Metad
 }
 
 export default async function TaskPage({ params }: TaskPageProps) {
-  if (!(await isFeatureEnabled("pickATask"))) {
+  if (!(await isFeatureEnabled("pick_a_task"))) {
     notFound();
   }
 

@@ -52,7 +52,7 @@ const whyGetInvolved = [
 ];
 
 export default async function GetInvolvedPage() {
-  const pickATaskEnabled = await isFeatureEnabled("pickATask");
+  const pickATaskEnabled = await isFeatureEnabled("pick_a_task");
 
   return (
     <>

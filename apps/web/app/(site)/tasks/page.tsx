@@ -30,7 +30,7 @@ async function TaskBoard() {
 }
 
 export default async function PickATaskPage() {
-  if (!(await isFeatureEnabled("pickATask"))) {
+  if (!(await isFeatureEnabled("pick_a_task"))) {
     notFound();
   }
 

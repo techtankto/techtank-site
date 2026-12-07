@@ -46,7 +46,7 @@ const footerLinks: Record<string, FooterSection> = {
         name: "Pick a Task",
         href: "/tasks",
         external: false,
-        flag: "pickATask",
+        flag: "pick_a_task",
       },
       { name: "Events", href: "/events", external: false },
     ],

@@ -28,7 +28,7 @@ const navigation: NavItem[] = [
   { name: "About", href: "/about" },
   // /donate is rewritten to /get-involved/donate (next.config.ts), so the browser path never shows the section.
   { name: "Get Involved", href: "/get-involved", match: ["/get-involved", "/donate"] },
-  { name: "Pick a Task", href: "/tasks", flag: "pickATask" },
+  { name: "Pick a Task", href: "/tasks", flag: "pick_a_task" },
   { name: "Events", href: "/events" },
   { name: "Resources", href: "/resources/media-kit", match: ["/resources"] },
   { name: "Code of Conduct", href: "/legal/code-of-conduct", match: ["/legal"] },
