@@ -3,9 +3,11 @@ import Image from "next/image";
 import { Mail } from "lucide-react";
 import { BRAND_ICONS } from "@/components/ui/icons";
 import { CONTACT_EMAIL } from "@/constants/contact";
+import type { FeatureFlagKey, FeatureFlags } from "@/constants/flags";
 import { socialLinks } from "@/constants/social-links";
+import { getFeatureFlags } from "@/utils/flags";
 
-type FooterLink = { name: string; href: string; external: boolean; disabled?: boolean };
+type FooterLink = { name: string; href: string; external: boolean; flag?: FeatureFlagKey };
 type FooterSection = { title: string; links: FooterLink[] };
 
 const CURRENT_YEAR = Math.max(new Date().getFullYear(), 2026);
@@ -44,7 +46,7 @@ const footerLinks: Record<string, FooterSection> = {
         name: "Pick a Task",
         href: "/tasks",
         external: false,
-        disabled: process.env.NEXT_PUBLIC_FEATURE_PICK_A_TASK !== "true",
+        flag: "pick_a_task",
       },
       { name: "Events", href: "/events", external: false },
     ],
@@ -66,7 +68,13 @@ const footerLinks: Record<string, FooterSection> = {
   },
 };
 
-export function Footer() {
+function isFooterLinkVisible(link: FooterLink, flags: FeatureFlags): boolean {
+  return !link.flag || flags[link.flag];
+}
+
+export async function Footer() {
+  const flags = await getFeatureFlags();
+
   return (
     <footer className="bg-primary text-primary-foreground dark:bg-background dark:text-foreground">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
@@ -96,7 +104,7 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-3">
                 {section.links
-                  .filter((link) => !link.disabled)
+                  .filter((link) => isFooterLinkVisible(link, flags))
                   .map((link) => {
                     const Icon = BRAND_ICONS[link.name.toLowerCase()];
 
