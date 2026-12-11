@@ -12,6 +12,7 @@ export const SITE_ROUTES = [
   "/get-involved/host",
   "/get-involved/sponsor",
   "/get-involved/organizer",
+  "/get-involved/digital",
   "/donate",
   "/legal/code-of-conduct",
   "/legal/terms-of-service",
