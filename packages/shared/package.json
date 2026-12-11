@@ -6,6 +6,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./forms": "./src/forms/schema.ts",
     "./luma": "./src/luma/index.ts",
     "./instagram": "./src/instagram/index.ts"
   },
