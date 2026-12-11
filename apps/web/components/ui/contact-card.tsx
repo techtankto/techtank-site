@@ -29,13 +29,14 @@ const styles = {
 
 interface ContactCardProps {
   context?: string;
+  email?: string;
 }
 
 export function ContactCard({
   context = "For hosting, sponsorship, speaking, and community inquiries.",
+  email = CONTACT_EMAIL,
 }: ContactCardProps) {
   const { copied, copy } = useCopyToClipboard();
-  const email = CONTACT_EMAIL;
   const slackUrl = "/links/slack";
 
   return (

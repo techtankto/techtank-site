@@ -8,7 +8,7 @@ import { CheckGrid } from "@/components/ui/check-grid";
 import { ChecklistPanel } from "@/components/ui/checklist-panel";
 import { Stepper, type Step } from "@/components/ui/stepper";
 import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
-import { CONTACT_EMAIL } from "@/constants/contact";
+import { PARTNERSHIPS_EMAIL } from "@/constants/contact";
 import { ContactCard } from "@/components/ui/contact-card";
 
 export const metadata: Metadata = {
@@ -97,7 +97,7 @@ export default function HostPage() {
               to the community.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
+              <a href={`mailto:${PARTNERSHIPS_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
             </Button>
           </div>
         </div>
@@ -188,7 +188,7 @@ export default function HostPage() {
             Tell us about your venue and when you&apos;d like to host. We&apos;ll get back to you within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
+            <a href={`mailto:${PARTNERSHIPS_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
           </Button>
         </div>
       </Section>
@@ -196,7 +196,7 @@ export default function HostPage() {
       {/* Contact */}
       <Section>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Questions about hosting? We're here to help." />
+          <ContactCard context="Questions about hosting? We're here to help." email={PARTNERSHIPS_EMAIL} />
         </div>
       </Section>
     </>
