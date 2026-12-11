@@ -22,7 +22,7 @@ import { trackEvent } from "@/utils/analytics";
 import { cva } from "@/utils/theme";
 
 const styles = {
-  card: cva("glass mx-auto max-w-2xl rounded-2xl p-6 sm:p-8"),
+  card: cva("mx-auto max-w-2xl sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-8 sm:backdrop-blur-xl"),
   form: cva("space-y-5"),
   baseGrid: cva("grid gap-5 sm:grid-cols-2"),
   alert: cva("text-sm text-destructive"),
