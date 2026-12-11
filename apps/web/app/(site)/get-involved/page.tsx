@@ -7,12 +7,11 @@ import { RoleCard } from "@/components/ui/role-card";
 import { roleCardsData } from "@/constants/role-cards";
 import {
   ContactCard,
+  ContactCardAction,
   ContactCardDescription,
-  ContactCardEmail,
   ContactCardLink,
   ContactCardRow,
 } from "@/components/ui/contact-card";
-import { CONTACT_EMAIL } from "@/constants/contact";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BRAND_ICONS } from "@/components/ui/icons";
@@ -202,10 +201,12 @@ export default async function GetInvolvedPage() {
               For hosting, sponsorship, speaking, and community inquiries.
             </ContactCardDescription>
             <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
-              <ContactCardEmail
-                email={CONTACT_EMAIL}
+              <ContactCardAction
+                href="/form/general"
                 context="For hosting, sponsorship, speaking, and community inquiries."
-              />
+              >
+                Send us a message
+              </ContactCardAction>
             </ContactCardRow>
             <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
               <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>

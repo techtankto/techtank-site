@@ -7,8 +7,8 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { BRAND_ICONS } from "@/components/ui/icons";
 import {
   ContactCard,
+  ContactCardAction,
   ContactCardDescription,
-  ContactCardEmail,
   ContactCardLink,
   ContactCardRow,
 } from "@/components/ui/contact-card";
@@ -347,10 +347,12 @@ export default function PressKitPage() {
           <ContactCard>
             <ContactCardDescription>For press inquiries, interviews, and partnership requests.</ContactCardDescription>
             <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
-              <ContactCardEmail
-                email={CONTACT_EMAIL}
+              <ContactCardAction
+                href="/form/general"
                 context="For press inquiries, interviews, and partnership requests."
-              />
+              >
+                Send us a message
+              </ContactCardAction>
             </ContactCardRow>
             <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
               <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
