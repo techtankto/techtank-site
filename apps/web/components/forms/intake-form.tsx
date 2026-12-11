@@ -428,15 +428,15 @@ export function IntakeForm({ kind, initialSponsorshipType }: IntakeFormProps) {
         )}
 
         <div className={styles.footer()}>
-          <Button type="submit" variant="primary" size="md" disabled={submit.isPending}>
-            {submit.isPending ? "Sending…" : config.submitLabel}
-          </Button>
           <p className={styles.slackNote()}>
             Prefer Slack?{" "}
             <a href="/links/slack" target="_blank" rel="noopener noreferrer" className={styles.slackLink()}>
               Join our Slack community
             </a>
           </p>
+          <Button type="submit" variant="primary" size="md" disabled={submit.isPending}>
+            {submit.isPending ? "Sending…" : config.submitLabel}
+          </Button>
         </div>
       </form>
     </div>
