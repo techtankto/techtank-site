@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SlackIcon } from "@/components/ui/icons";
 import { cn } from "@/utils/theme";
@@ -47,9 +47,12 @@ export function JoinDropdown() {
             role="menuitem"
             href="/get-involved"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-end gap-2 rounded-sm px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-foreground/5"
+            className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-foreground/5"
           >
+            <Users className="size-4" aria-hidden="true" />
             Get Involved
+            {/* ml-auto pins the trailing icons to the right edge, so they line up across items. */}
+            <ArrowRight className="ml-auto size-4" aria-hidden="true" />
           </Link>
           <a
             role="menuitem"
@@ -57,10 +60,11 @@ export function JoinDropdown() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-end gap-2 rounded-sm px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-amber/15"
+            className="flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:bg-foreground/5"
           >
-            <SlackIcon className="size-4 text-amber-dark" />
+            <SlackIcon className="size-4" />
             Join Slack
+            <ExternalLink className="ml-auto size-4" aria-hidden="true" />
           </a>
         </div>
       )}

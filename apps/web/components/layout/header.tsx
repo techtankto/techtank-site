@@ -4,7 +4,7 @@ import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Download, Gift, Menu, Palette, QrCode, X } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, Gift, Menu, Palette, QrCode, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SlackIcon } from "@/components/ui/icons";
 import { JoinDropdown } from "@/components/ui/join-dropdown";
@@ -227,12 +227,17 @@ export function Header() {
             })}
             <div className="space-y-2 border-t border-border pt-4">
               <Button variant="primary" size="sm" className="w-full" asChild onClick={() => setMobileMenuOpen(false)}>
-                <Link href="/get-involved">Get involved</Link>
+                <Link href="/get-involved">
+                  <Users className="mr-2 size-4" aria-hidden="true" />
+                  Get involved
+                  <ArrowRight className="ml-2 size-4" aria-hidden="true" />
+                </Link>
               </Button>
-              <Button variant="secondary" size="sm" className="w-full" asChild onClick={() => setMobileMenuOpen(false)}>
+              <Button variant="outline" size="sm" className="w-full" asChild onClick={() => setMobileMenuOpen(false)}>
                 <a href="/links/slack" target="_blank" rel="noopener noreferrer">
                   <SlackIcon className="mr-2 size-4" />
                   Join our Slack
+                  <ExternalLink className="ml-2 size-4" aria-hidden="true" />
                 </a>
               </Button>
             </div>
