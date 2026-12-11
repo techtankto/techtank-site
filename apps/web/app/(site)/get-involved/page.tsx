@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Megaphone, Users, Building2, ArrowRight } from "lucide-react";
+import { Megaphone, Users, Building2, ArrowRight, Mail, MessageSquare } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { RoleCard } from "@/components/ui/role-card";
 import { roleCardsData } from "@/constants/role-cards";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
+import { CONTACT_EMAIL } from "@/constants/contact";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BRAND_ICONS } from "@/components/ui/icons";
@@ -190,7 +197,20 @@ export default async function GetInvolvedPage() {
           </p>
         </div>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="For hosting, sponsorship, speaking, and community inquiries." />
+          <ContactCard>
+            <ContactCardDescription>
+              For hosting, sponsorship, speaking, and community inquiries.
+            </ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail
+                email={CONTACT_EMAIL}
+                context="For hosting, sponsorship, speaking, and community inquiries."
+              />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

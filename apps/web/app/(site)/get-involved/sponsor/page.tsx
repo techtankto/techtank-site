@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Heart, Users, Megaphone } from "lucide-react";
+import { Check, Heart, Users, Megaphone, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
 import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
 import { ToolsGrid } from "@/components/ui/tools-grid";
 import { AutoplayVideo } from "@/components/ui/autoplay-video";
 import {
@@ -18,6 +24,7 @@ import {
 } from "@/constants/instagram-posts";
 import { sponsorPostKey } from "@/constants/instagram-pins";
 import { PARTNERSHIPS_EMAIL } from "@/constants/contact";
+import { socialLinks } from "@/constants/social-links";
 
 export const metadata: Metadata = {
   title: "Sponsor TechTank",
@@ -272,7 +279,15 @@ export default function SponsorPage() {
       {/* Contact */}
       <Section>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Questions about sponsorship? Let's talk." email={PARTNERSHIPS_EMAIL} />
+          <ContactCard>
+            <ContactCardDescription>Questions about sponsorship? Let&apos;s talk.</ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail email={PARTNERSHIPS_EMAIL} context="Questions about sponsorship? Let's talk." />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

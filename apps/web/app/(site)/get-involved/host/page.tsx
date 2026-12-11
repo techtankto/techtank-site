@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, Users, Building, MapPin, ArrowRight } from "lucide-react";
+import { Clock, Users, Building, MapPin, ArrowRight, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
@@ -9,7 +9,14 @@ import { ChecklistPanel } from "@/components/ui/checklist-panel";
 import { Stepper, type Step } from "@/components/ui/stepper";
 import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
 import { PARTNERSHIPS_EMAIL } from "@/constants/contact";
-import { ContactCard } from "@/components/ui/contact-card";
+import { socialLinks } from "@/constants/social-links";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
 
 export const metadata: Metadata = {
   title: "Host a TechTank Event",
@@ -196,7 +203,15 @@ export default function HostPage() {
       {/* Contact */}
       <Section>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Questions about hosting? We're here to help." email={PARTNERSHIPS_EMAIL} />
+          <ContactCard>
+            <ContactCardDescription>Questions about hosting? We&apos;re here to help.</ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail email={PARTNERSHIPS_EMAIL} context="Questions about hosting? We're here to help." />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>
