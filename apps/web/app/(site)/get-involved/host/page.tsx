@@ -8,7 +8,6 @@ import { CheckGrid } from "@/components/ui/check-grid";
 import { ChecklistPanel } from "@/components/ui/checklist-panel";
 import { Stepper, type Step } from "@/components/ui/stepper";
 import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
-import { CONTACT_EMAIL } from "@/constants/contact";
 import { ContactCard } from "@/components/ui/contact-card";
 
 export const metadata: Metadata = {
@@ -72,7 +71,7 @@ const whatYouGet = [
 ];
 
 const process: Step[] = [
-  { title: "Initial contact", description: "Fill out the form or email us" },
+  { title: "Initial contact", description: "Fill out the host inquiry form" },
   { title: "Scoping call", description: "We'll discuss venue, capacity, and timing" },
   { title: "Confirm details", description: "Date, speaker, and logistics locked in" },
   { title: "Marketing kickoff", description: "We promote the event across channels" },
@@ -97,7 +96,7 @@ export default function HostPage() {
               to the community.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
+              <Link href="/form/host">Contact us to host</Link>
             </Button>
           </div>
         </div>
@@ -188,7 +187,7 @@ export default function HostPage() {
             Tell us about your venue and when you&apos;d like to host. We&apos;ll get back to you within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Host%20Inquiry%20-%20TechTank`}>Contact us to host</a>
+            <Link href="/form/host">Contact us to host</Link>
           </Button>
         </div>
       </Section>

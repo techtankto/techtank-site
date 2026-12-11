@@ -17,7 +17,6 @@ import {
   getInstagramPostsByIds,
 } from "@/constants/instagram-posts";
 import { sponsorPostKey } from "@/constants/instagram-pins";
-import { CONTACT_EMAIL } from "@/constants/contact";
 
 export const metadata: Metadata = {
   title: "Sponsor TechTank",
@@ -102,9 +101,7 @@ export default function SponsorPage() {
               visibility, real impact.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
-                Request sponsorship info
-              </a>
+              <Link href="/form/sponsor">Request sponsorship info</Link>
             </Button>
           </div>
         </div>
@@ -230,7 +227,7 @@ export default function SponsorPage() {
             Sponsor TechTank with your product and we&apos;ll credit you here and use it in the open.
           </p>
           <Button variant="outline" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Tool%20Sponsorship%20-%20TechTank`}>Offer your tool</a>
+            <Link href="/form/sponsor?kind=tool">Offer your tool</Link>
           </Button>
         </div>
       </Section>
@@ -262,9 +259,7 @@ export default function SponsorPage() {
             Tell us about your company and goals. We&apos;ll send our full sponsorship details within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
-              Request sponsorship package
-            </a>
+            <Link href="/form/sponsor">Request sponsorship package</Link>
           </Button>
         </div>
       </Section>

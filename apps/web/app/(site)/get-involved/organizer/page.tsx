@@ -6,7 +6,6 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
 import { ContactCard } from "@/components/ui/contact-card";
-import { CONTACT_EMAIL } from "@/constants/contact";
 
 export const metadata: Metadata = {
   title: "Join the Organizer Team",
@@ -63,7 +62,7 @@ export default function OrganizerPage() {
               commitment. If you want to help shape what TechTank becomes, this is the path.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Organizer%20Team%20Inquiry%20-%20TechTank`}>Get in touch</a>
+              <Link href="/form/organizer">Get in touch</Link>
             </Button>
           </div>
         </div>
@@ -99,7 +98,7 @@ export default function OrganizerPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button variant="primary" size="sm" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Organizer%20Team%20Inquiry%20-%20TechTank`}>Get in touch</a>
+              <Link href="/form/organizer">Get in touch</Link>
             </Button>
             <Button variant="outline" size="sm" asChild>
               <Link href="/events">Attend an event first</Link>

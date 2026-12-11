@@ -21,7 +21,6 @@ import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
 import { AutoplayVideo } from "@/components/ui/autoplay-video";
 import { AffiliationCard } from "@/components/ui/affiliation-card";
 import { affiliations } from "@/constants/affiliations";
-import { CONTACT_EMAIL } from "@/constants/contact";
 import {
   getCoverImage,
   getCoverVideo,
@@ -350,7 +349,7 @@ export default function AboutPage() {
           className="mb-6"
         />
         <Button variant="outline" className="mb-10" asChild>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Interested in becoming a technology sponsor? Get in touch.</a>
+          <Link href="/form/sponsor?kind=tool">Interested in becoming a technology sponsor? Get in touch.</Link>
         </Button>
         <SponsorsMarquee />
       </Section>

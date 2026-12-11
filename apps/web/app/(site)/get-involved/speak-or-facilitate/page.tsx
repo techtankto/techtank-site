@@ -7,7 +7,6 @@ import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
 import { ChecklistPanel } from "@/components/ui/checklist-panel";
 import { ContactCard } from "@/components/ui/contact-card";
-import { SPEAKER_PROPOSAL_URL } from "@/constants/contact";
 
 export const metadata: Metadata = {
   title: "Speak or Facilitate",
@@ -88,9 +87,7 @@ export default function SpeakOrFacilitatePage() {
               want to hear it.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={SPEAKER_PROPOSAL_URL} target="_blank" rel="noopener noreferrer">
-                Submit your proposal
-              </a>
+              <Link href="/form/speak">Submit your proposal</Link>
             </Button>
           </div>
         </div>
@@ -168,9 +165,7 @@ export default function SpeakOrFacilitatePage() {
             Tell us about yourself and your idea — talk, panel, or workshop. We&apos;ll get back to you within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={SPEAKER_PROPOSAL_URL} target="_blank" rel="noopener noreferrer">
-              Submit your proposal
-            </a>
+            <Link href="/form/speak">Submit your proposal</Link>
           </Button>
         </div>
       </Section>

@@ -102,13 +102,10 @@ const faqs = [
           <>
             Please do. TechTank has been shaped by people who showed up with ideas and made them happen. If you want to
             organize something, facilitate a workshop, or launch a new initiative under the TechTank umbrella,{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="underline underline-offset-2 transition-colors hover:text-foreground"
-            >
+            <Link href="/form/general" className="underline underline-offset-2 transition-colors hover:text-foreground">
               reach out
-            </a>
-            . We'd love to hear it.
+            </Link>
+            . We&apos;d love to hear it.
           </>
         ),
       },
@@ -182,14 +179,14 @@ export default function FAQPage() {
               Frequently asked questions
             </h1>
             <p className="text-xl leading-relaxed text-muted-foreground">
-              Everything you need to know about TechTank — events, membership, sponsorship, and more. Can't find what
-              you're looking for?{" "}
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
+              Everything you need to know about TechTank — events, membership, sponsorship, and more. Can&apos;t find
+              what you&apos;re looking for?{" "}
+              <Link
+                href="/form/general"
                 className="underline underline-offset-2 transition-colors hover:text-foreground"
               >
-                Email us
-              </a>
+                Send us a message
+              </Link>
               .
             </p>
           </div>
@@ -219,12 +216,12 @@ export default function FAQPage() {
           <p className="mb-6 text-muted-foreground">
             If you didn't find what you were looking for, reach out directly and an organizer will get back to you.
           </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
+          <Link
+            href="/form/general"
             className="inline-flex items-center gap-2 font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-ring"
           >
-            {CONTACT_EMAIL}
-          </a>
+            Send us a message
+          </Link>
         </div>
       </Section>
     </>
