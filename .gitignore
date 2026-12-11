@@ -1,5 +1,5 @@
 # dependencies
-/node_modules
+node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -14,12 +14,12 @@ package-lock.json
 yarn.lock
 
 # testing
-/coverage
+coverage
 /temp
 
 # next.js
-/.next/
-/out/
+.next/
+/apps/web/out/
 next-env.d.ts
 
 # production
