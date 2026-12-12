@@ -76,7 +76,7 @@ export default async function HomePage() {
                       src={heroPosts[0].videoSrc}
                       poster={heroPosts[0].imageSrc}
                       description={heroPosts[0].videoDescription}
-                      preload="auto"
+                      preload="metadata"
                       className="absolute inset-0"
                       videoClassName="object-top"
                     />
@@ -100,7 +100,7 @@ export default async function HomePage() {
                       src={heroPosts[1].videoSrc}
                       poster={heroPosts[1].imageSrc}
                       description={heroPosts[1].videoDescription}
-                      preload="auto"
+                      preload="metadata"
                       className="absolute inset-0"
                       videoClassName="object-top"
                     />
