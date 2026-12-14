@@ -2,13 +2,14 @@ import { forwardRef, type HTMLAttributes } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { AffiliationLink, AffiliationLogo } from "@/constants/affiliations";
+import type { AffiliationLink } from "@/constants/affiliations";
 import { cn, cva } from "@/utils/theme";
 
 const styles = {
   root: cva("flex flex-col rounded-2xl border border-border bg-card p-6 lg:p-8"),
+  // A square box gives every logo the same footprint; object-contain fits it without cropping.
   // Full colour in light mode, flattened to white in dark mode, like the sponsor logos.
-  logo: cva("mb-5 h-12 w-auto self-start dark:brightness-0 dark:invert"),
+  logo: cva("mb-5 size-14 object-contain dark:brightness-0 dark:invert"),
   title: cva("mb-3 font-display text-xl font-semibold text-foreground"),
   description: cva("mb-6 leading-relaxed text-muted-foreground"),
   links: cva("mt-auto flex flex-wrap gap-3"),
@@ -18,7 +19,7 @@ type AffiliationCardRef = HTMLDivElement;
 type AffiliationCardProps = Omit<HTMLAttributes<AffiliationCardRef>, "title"> & {
   name: string;
   description: string;
-  logo?: AffiliationLogo;
+  logo?: string;
   links: AffiliationLink[];
 };
 
@@ -30,7 +31,7 @@ const AffiliationCard = forwardRef<AffiliationCardRef, AffiliationCardProps>((pr
   return (
     <div ref={ref} className={cn(styles.root({ className }))} {...rest}>
       {/* Decorative: the name is the heading right below it. */}
-      {logo && <Image src={logo.src} alt="" width={logo.width} height={logo.height} className={styles.logo()} />}
+      {logo && <Image src={logo} alt="" width={56} height={56} className={styles.logo()} />}
       <h3 className={cn(styles.title())}>{name}</h3>
       <p className={cn(styles.description())}>{description}</p>
       <div className={cn(styles.links())}>
