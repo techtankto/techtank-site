@@ -364,6 +364,7 @@ export default function AboutPage() {
               key={affiliation.id}
               name={affiliation.name}
               description={affiliation.description}
+              logo={affiliation.logo}
               links={affiliation.links}
             />
           ))}
