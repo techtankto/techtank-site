@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Star, Users, Clock } from "lucide-react";
+import { Star, Users, Clock, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
 import { CONTACT_EMAIL } from "@/constants/contact";
+import { socialLinks } from "@/constants/social-links";
 
 export const metadata: Metadata = {
   title: "Join the Organizer Team",
@@ -107,7 +114,20 @@ export default function OrganizerPage() {
           </div>
         </div>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Interested in joining the organizer team? Tell us about yourself." />
+          <ContactCard>
+            <ContactCardDescription>
+              Interested in joining the organizer team? Tell us about yourself.
+            </ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail
+                email={CONTACT_EMAIL}
+                context="Interested in joining the organizer team? Tell us about yourself."
+              />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, Users, Video, Mic, ArrowRight } from "lucide-react";
+import { Clock, Users, Video, Mic, ArrowRight, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
 import { ChecklistPanel } from "@/components/ui/checklist-panel";
-import { ContactCard } from "@/components/ui/contact-card";
-import { SPEAKER_PROPOSAL_URL } from "@/constants/contact";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
+import { CONTACT_EMAIL, SPEAKER_PROPOSAL_URL } from "@/constants/contact";
+import { socialLinks } from "@/constants/social-links";
 
 export const metadata: Metadata = {
   title: "Speak or Facilitate",
@@ -178,7 +185,20 @@ export default function SpeakOrFacilitatePage() {
       {/* Contact */}
       <Section>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Questions about speaking or facilitating? We're here to help." />
+          <ContactCard>
+            <ContactCardDescription>
+              Questions about speaking or facilitating? We&apos;re here to help.
+            </ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail
+                email={CONTACT_EMAIL}
+                context="Questions about speaking or facilitating? We're here to help."
+              />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

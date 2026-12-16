@@ -1,12 +1,19 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LumaIcon, MeetupIcon } from "@/components/ui/icons";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { EventBrowser } from "@/components/ui/event-browser";
 import { DualCTA } from "@/components/ui/dual-cta";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
+import { CONTACT_EMAIL } from "@/constants/contact";
 import { TrackedLink } from "@/components/analytics/tracked-link";
 import { socialLinks } from "@/constants/social-links";
 import type { Event } from "@/types/event";
@@ -144,7 +151,15 @@ export function EventPageContent() {
           <h2 className="mb-4 font-display text-3xl font-semibold text-foreground">Questions about events?</h2>
         </div>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="For hosting, sponsorship, and media inquiries." />
+          <ContactCard>
+            <ContactCardDescription>For hosting, sponsorship, and media inquiries.</ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail email={CONTACT_EMAIL} context="For hosting, sponsorship, and media inquiries." />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

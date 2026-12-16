@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Heart, Users, Megaphone } from "lucide-react";
+import { Check, Heart, Users, Megaphone, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { CheckGrid } from "@/components/ui/check-grid";
 import { SponsorsMarquee } from "@/components/ui/sponsors-marquee";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
 import { ToolsGrid } from "@/components/ui/tools-grid";
 import { AutoplayVideo } from "@/components/ui/autoplay-video";
 import {
@@ -17,7 +23,8 @@ import {
   getInstagramPostsByIds,
 } from "@/constants/instagram-posts";
 import { sponsorPostKey } from "@/constants/instagram-pins";
-import { CONTACT_EMAIL } from "@/constants/contact";
+import { PARTNERSHIPS_EMAIL } from "@/constants/contact";
+import { socialLinks } from "@/constants/social-links";
 
 export const metadata: Metadata = {
   title: "Sponsor TechTank",
@@ -102,7 +109,7 @@ export default function SponsorPage() {
               visibility, real impact.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
+              <a href={`mailto:${PARTNERSHIPS_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
                 Request sponsorship info
               </a>
             </Button>
@@ -230,7 +237,7 @@ export default function SponsorPage() {
             Sponsor TechTank with your product and we&apos;ll credit you here and use it in the open.
           </p>
           <Button variant="outline" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Tool%20Sponsorship%20-%20TechTank`}>Offer your tool</a>
+            <a href={`mailto:${PARTNERSHIPS_EMAIL}?subject=Tool%20Sponsorship%20-%20TechTank`}>Offer your tool</a>
           </Button>
         </div>
       </Section>
@@ -262,7 +269,7 @@ export default function SponsorPage() {
             Tell us about your company and goals. We&apos;ll send our full sponsorship details within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
+            <a href={`mailto:${PARTNERSHIPS_EMAIL}?subject=Sponsorship%20Inquiry%20-%20TechTank`}>
               Request sponsorship package
             </a>
           </Button>
@@ -272,7 +279,15 @@ export default function SponsorPage() {
       {/* Contact */}
       <Section>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="Questions about sponsorship? Let's talk." />
+          <ContactCard>
+            <ContactCardDescription>Questions about sponsorship? Let&apos;s talk.</ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail email={PARTNERSHIPS_EMAIL} context="Questions about sponsorship? Let's talk." />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>

@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Download, FileText, ExternalLink } from "lucide-react";
+import { Download, FileText, ExternalLink, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { BRAND_ICONS } from "@/components/ui/icons";
-import { ContactCard } from "@/components/ui/contact-card";
+import {
+  ContactCard,
+  ContactCardDescription,
+  ContactCardEmail,
+  ContactCardLink,
+  ContactCardRow,
+} from "@/components/ui/contact-card";
 import { CopyButton } from "@/components/ui/copy-button";
 import { TrackedLink } from "@/components/analytics/tracked-link";
-import { getAllSocialLinks } from "@/constants/social-links";
+import { getAllSocialLinks, socialLinks } from "@/constants/social-links";
 import { CONTACT_EMAIL } from "@/constants/contact";
 
 export const metadata: Metadata = {
@@ -338,7 +344,18 @@ export default function PressKitPage() {
           <p className="text-muted-foreground">For press inquiries, interviews, and partnership discussions.</p>
         </div>
         <div className="mx-auto max-w-xl">
-          <ContactCard context="For press inquiries, interviews, and partnership requests." />
+          <ContactCard>
+            <ContactCardDescription>For press inquiries, interviews, and partnership requests.</ContactCardDescription>
+            <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
+              <ContactCardEmail
+                email={CONTACT_EMAIL}
+                context="For press inquiries, interviews, and partnership requests."
+              />
+            </ContactCardRow>
+            <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
+              <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>
+            </ContactCardRow>
+          </ContactCard>
         </div>
       </Section>
     </>
