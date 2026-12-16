@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, ExternalLink, Users } from "lucide-react";
+import { ChevronDown, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SlackIcon } from "@/components/ui/icons";
 import { cn } from "@/utils/theme";
@@ -51,8 +51,6 @@ export function JoinDropdown() {
           >
             <Users className="size-4" aria-hidden="true" />
             Get Involved
-            {/* ml-auto pins the trailing icons to the right edge, so they line up across items. */}
-            <ArrowRight className="ml-auto size-4" aria-hidden="true" />
           </Link>
           <a
             role="menuitem"
@@ -64,7 +62,6 @@ export function JoinDropdown() {
           >
             <SlackIcon className="size-4" />
             Join Slack
-            <ExternalLink className="ml-auto size-4" aria-hidden="true" />
           </a>
         </div>
       )}
