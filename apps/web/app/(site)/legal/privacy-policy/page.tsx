@@ -32,8 +32,9 @@ export default function PrivacyPolicyPage() {
           <p className="mb-4 text-muted-foreground">TechTank collects minimal personal information directly:</p>
           <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
             <li>
-              <strong>Intake form submissions</strong> (via Google Forms): name, email, optional profile links, and
-              role-specific information (talk abstract, company, venue details, etc.)
+              <strong>Intake form submissions</strong>: name, email, optional profile links, and role-specific
+              information (talk topic, company, venue details, etc.) submitted through our website forms and stored in
+              our database (hosted with Supabase)
             </li>
             <li>
               <strong>Event registration and attendance data</strong> collected via Luma and Meetup
@@ -78,7 +79,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>We retain them</strong> for as long as the task is on the board. Deleting a task deletes its
-              applications. You can ask us to remove yours at any time by emailing techtankto@gmail.com.
+              applications. You can ask us to remove yours at any time by emailing {CONTACT_EMAIL}.
             </li>
             <li>
               <strong>Sub-processors:</strong> Supabase (database and authentication) and Slack (sign-in, notifications,
@@ -111,7 +112,7 @@ export default function PrivacyPolicyPage() {
               <strong>Luma, Meetup:</strong> Event RSVPs and attendee lists
             </li>
             <li>
-              <strong>Google Forms:</strong> Intake submissions (speaker, host, sponsor, volunteer)
+              <strong>Supabase:</strong> Database storage for intake form submissions and task applications
             </li>
             <li>
               <strong>Slack:</strong> Community messages and discussions
@@ -184,9 +185,9 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="mb-4 font-display text-xl font-semibold text-foreground">8. Data Retention</h2>
           <p className="text-muted-foreground">
-            Registration data is stored through Google Forms and associated Google Workspace tools. Event data is
-            managed through Luma and Meetup. We retain data as long as it&apos;s relevant to community operations.
-            Analytics data is aggregated and retained per our analytics provider&apos;s policy.
+            Intake form submissions are stored in our Supabase database. Event data is managed through Luma and Meetup.
+            We retain data as long as it&apos;s relevant to community operations. Analytics data is aggregated and
+            retained per our analytics provider&apos;s policy.
           </p>
         </section>
 

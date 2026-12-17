@@ -8,12 +8,11 @@ import { CheckGrid } from "@/components/ui/check-grid";
 import { ChecklistPanel } from "@/components/ui/checklist-panel";
 import {
   ContactCard,
+  ContactCardAction,
   ContactCardDescription,
-  ContactCardEmail,
   ContactCardLink,
   ContactCardRow,
 } from "@/components/ui/contact-card";
-import { CONTACT_EMAIL, SPEAKER_PROPOSAL_URL } from "@/constants/contact";
 import { socialLinks } from "@/constants/social-links";
 
 export const metadata: Metadata = {
@@ -95,9 +94,7 @@ export default function SpeakOrFacilitatePage() {
               want to hear it.
             </p>
             <Button variant="primary" size="lg" asChild>
-              <a href={SPEAKER_PROPOSAL_URL} target="_blank" rel="noopener noreferrer">
-                Submit your proposal
-              </a>
+              <Link href="/form/speak">Submit your proposal</Link>
             </Button>
           </div>
         </div>
@@ -175,9 +172,7 @@ export default function SpeakOrFacilitatePage() {
             Tell us about yourself and your idea — talk, panel, or workshop. We&apos;ll get back to you within a week.
           </p>
           <Button variant="primary" size="lg" asChild>
-            <a href={SPEAKER_PROPOSAL_URL} target="_blank" rel="noopener noreferrer">
-              Submit your proposal
-            </a>
+            <Link href="/form/speak">Submit your proposal</Link>
           </Button>
         </div>
       </Section>
@@ -190,10 +185,12 @@ export default function SpeakOrFacilitatePage() {
               Questions about speaking or facilitating? We&apos;re here to help.
             </ContactCardDescription>
             <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
-              <ContactCardEmail
-                email={CONTACT_EMAIL}
+              <ContactCardAction
+                href="/form/general"
                 context="Questions about speaking or facilitating? We're here to help."
-              />
+              >
+                Send us a message
+              </ContactCardAction>
             </ContactCardRow>
             <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
               <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>

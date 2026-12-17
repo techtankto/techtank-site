@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { BRAND_ICONS } from "@/components/ui/icons";
-import { CONTACT_EMAIL } from "@/constants/contact";
 import type { FeatureFlagKey, FeatureFlags } from "@/constants/flags";
 import { socialLinks } from "@/constants/social-links";
 import { getFeatureFlags } from "@/utils/flags";
@@ -160,13 +159,13 @@ export async function Footer() {
                 </a>
               </p>
             </div>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
+            <Link
+              href="/form/general"
               className="flex items-center gap-2 text-sm text-primary-foreground hover:text-primary-foreground hover:underline dark:text-foreground dark:hover:text-foreground"
             >
               <Mail className="size-4" aria-hidden="true" />
-              {CONTACT_EMAIL}
-            </a>
+              Contact us
+            </Link>
           </div>
         </div>
       </div>
