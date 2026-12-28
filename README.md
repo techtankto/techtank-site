@@ -190,6 +190,12 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   │   │   │   ├── sponsor/          #   /sponsor           Sponsor intake
 │   │   │   │   ├── organizer/        #   /organizer         Organizer intake
 │   │   │   │   └── donate/           #   /donate            (via next.config rewrites) Interac e-transfer donation info
+│   │   │   ├── form/                 # /form/*              Owned intake forms
+│   │   │   │   ├── speak/            #   /form/speak        Speaker/facilitator proposal form
+│   │   │   │   ├── host/             #   /form/host         Host inquiry form
+│   │   │   │   ├── sponsor/          #   /form/sponsor      Sponsor & tool sponsor form
+│   │   │   │   ├── organizer/        #   /form/organizer    Organizer team inquiry form
+│   │   │   │   └── general/          #   /form/general      General contact form
 │   │   │   ├── tasks/                # /tasks               Public board of tasks to pick up + apply
 │   │   │   ├── legal/                # /legal               Legal documents (shared layout)
 │   │   │   │   ├── terms-of-service/ #   /terms-of-service
@@ -208,6 +214,7 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   ├── components/
 │   │   ├── layout/                   # Header, Footer
 │   │   ├── ui/                       # Reusable UI (buttons, cards, sections, etc.)
+│   │   ├── forms/                    # Owned intake form shell and field layouts
 │   │   ├── contribution/             # Public contribution-board UI
 │   │   ├── admin/                    # Admin back-office UI
 │   │   └── auth/                     # Admin login form
