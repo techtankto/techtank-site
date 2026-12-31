@@ -191,6 +191,7 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   │   │   │   ├── host/             #   /host              Host intake
 │   │   │   │   ├── sponsor/          #   /sponsor           Sponsor intake
 │   │   │   │   ├── organizer/        #   /organizer         Organizer intake
+│   │   │   │   ├── digital/          #   /get-involved/digital Digital team guidelines
 │   │   │   │   └── donate/           #   /donate            (via next.config rewrites) Interac e-transfer donation info
 │   │   │   ├── form/                 # /form/*              Owned intake forms
 │   │   │   │   ├── speak/            #   /form/speak        Speaker/facilitator proposal form
