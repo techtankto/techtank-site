@@ -23,6 +23,8 @@
     "db:stop": "supabase stop --workdir db",
     "db:status": "supabase status --workdir db",
     "db:reset": "supabase db reset --workdir db",
+    "db:migrate": "supabase db push --workdir db",
+    "deploy:vercel": "pnpm dlx vercel deploy --prod",
     "format": "oxfmt .",
     "lint": "oxlint .",
     "test": "pnpm -r --no-sort test",

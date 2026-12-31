@@ -49,18 +49,20 @@ See `apps/scraper/src/instagram/README.md` and `apps/scraper/src/luma/README.md`
 
 ### Scripts
 
-| Command             | What it does                        |
-| ------------------- | ----------------------------------- |
-| `pnpm dev`          | Start the dev server with Turbopack |
-| `pnpm build`        | Production build                    |
-| `pnpm start`        | Serve the production build          |
-| `pnpm lint`         | Lint with oxlint                    |
-| `pnpm type:check`   | Type-check with tsc (no emit)       |
-| `pnpm format`       | Format the repo with oxfmt          |
-| `pnpm format:check` | Check formatting without writing    |
-| `pnpm db:start`     | Start the local Supabase stack      |
-| `pnpm db:stop`      | Stop the local Supabase stack       |
-| `pnpm db:reset`     | Reapply migrations + seed           |
+| Command              | What it does                        |
+| -------------------- | ----------------------------------- |
+| `pnpm dev`           | Start the dev server with Turbopack |
+| `pnpm build`         | Production build                    |
+| `pnpm start`         | Serve the production build          |
+| `pnpm lint`          | Lint with oxlint                    |
+| `pnpm type:check`    | Type-check with tsc (no emit)       |
+| `pnpm format`        | Format the repo with oxfmt          |
+| `pnpm format:check`  | Check formatting without writing    |
+| `pnpm db:start`      | Start the local Supabase stack      |
+| `pnpm db:stop`       | Stop the local Supabase stack       |
+| `pnpm db:reset`      | Reapply migrations + seed           |
+| `pnpm db:migrate`    | Push Supabase migrations to remote  |
+| `pnpm deploy:vercel` | Deploy the web app to Vercel prod   |
 
 ### Backend (Supabase)
 
@@ -247,7 +249,7 @@ design tokens, architecture, and the delivery plan.
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com/) with the Vercel project Root Directory set to `apps/web`. Search engine indexing is
+The site deploys to [Vercel](https://vercel.com/) with the Vercel project Root Directory set to `apps/web` (or manually via `pnpm deploy:vercel` after linking the project). Search engine indexing is
 enabled site-wide via the `robots` metadata in
 [`apps/web/app/layout.tsx`](./apps/web/app/layout.tsx).
 
@@ -258,7 +260,7 @@ Vercel deploys the whole app; the Supabase-backed features (`/tasks` and
 
 ```bash
 pnpm exec supabase link --project-ref <ref> --workdir db
-pnpm exec supabase db push --workdir db
+pnpm db:migrate
 ```
 
 Then finish the production wiring: configure Slack for prod (the redirect
