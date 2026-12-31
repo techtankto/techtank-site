@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Users } from "lucide-react";
+import { Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { SlackIcon } from "@/components/ui/icons";
@@ -15,8 +15,7 @@ const styles = {
   description: cva("text-sm text-foreground"),
   qr: cva("size-60 max-w-full dark:invert"),
   button: cva("w-full"),
-  leadingIcon: cva("mr-2 size-4"),
-  trailingIcon: cva("ml-2 size-4"),
+  icon: cva("mr-2 size-4"),
 };
 
 // The QR SVG below encodes https://www.techtankto.com/get-involved
@@ -37,16 +36,14 @@ export function QrDialog() {
 
         <Button variant="primary" size="sm" className={styles.button()} asChild onClick={onClose}>
           <Link href="/get-involved">
-            <Users className={styles.leadingIcon()} aria-hidden="true" />
+            <Users className={styles.icon()} aria-hidden="true" />
             Visit Get Involved
-            <ArrowRight className={styles.trailingIcon()} aria-hidden="true" />
           </Link>
         </Button>
         <Button variant="outline" size="sm" className={styles.button()} asChild onClick={onClose}>
           <a href="/links/slack" target="_blank" rel="noopener noreferrer">
-            <SlackIcon className={styles.leadingIcon()} />
+            <SlackIcon className={styles.icon()} />
             Join our Slack
-            <ExternalLink className={styles.trailingIcon()} aria-hidden="true" />
           </a>
         </Button>
       </div>

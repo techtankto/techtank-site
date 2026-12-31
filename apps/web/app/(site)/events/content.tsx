@@ -8,12 +8,11 @@ import { EventBrowser } from "@/components/ui/event-browser";
 import { DualCTA } from "@/components/ui/dual-cta";
 import {
   ContactCard,
+  ContactCardAction,
   ContactCardDescription,
-  ContactCardEmail,
   ContactCardLink,
   ContactCardRow,
 } from "@/components/ui/contact-card";
-import { CONTACT_EMAIL } from "@/constants/contact";
 import { TrackedLink } from "@/components/analytics/tracked-link";
 import { socialLinks } from "@/constants/social-links";
 import type { Event } from "@/types/event";
@@ -154,7 +153,9 @@ export function EventPageContent() {
           <ContactCard>
             <ContactCardDescription>For hosting, sponsorship, and media inquiries.</ContactCardDescription>
             <ContactCardRow icon={<Mail className="size-5" aria-hidden="true" />}>
-              <ContactCardEmail email={CONTACT_EMAIL} context="For hosting, sponsorship, and media inquiries." />
+              <ContactCardAction href="/form/general" context="For hosting, sponsorship, and media inquiries.">
+                Send us a message
+              </ContactCardAction>
             </ContactCardRow>
             <ContactCardRow icon={<MessageSquare className="size-5" aria-hidden="true" />}>
               <ContactCardLink href={socialLinks.slack.url}>Join our Slack community</ContactCardLink>

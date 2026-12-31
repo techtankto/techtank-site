@@ -49,18 +49,20 @@ See `apps/scraper/src/instagram/README.md` and `apps/scraper/src/luma/README.md`
 
 ### Scripts
 
-| Command             | What it does                        |
-| ------------------- | ----------------------------------- |
-| `pnpm dev`          | Start the dev server with Turbopack |
-| `pnpm build`        | Production build                    |
-| `pnpm start`        | Serve the production build          |
-| `pnpm lint`         | Lint with oxlint                    |
-| `pnpm type:check`   | Type-check with tsc (no emit)       |
-| `pnpm format`       | Format the repo with oxfmt          |
-| `pnpm format:check` | Check formatting without writing    |
-| `pnpm db:start`     | Start the local Supabase stack      |
-| `pnpm db:stop`      | Stop the local Supabase stack       |
-| `pnpm db:reset`     | Reapply migrations + seed           |
+| Command              | What it does                        |
+| -------------------- | ----------------------------------- |
+| `pnpm dev`           | Start the dev server with Turbopack |
+| `pnpm build`         | Production build                    |
+| `pnpm start`         | Serve the production build          |
+| `pnpm lint`          | Lint with oxlint                    |
+| `pnpm type:check`    | Type-check with tsc (no emit)       |
+| `pnpm format`        | Format the repo with oxfmt          |
+| `pnpm format:check`  | Check formatting without writing    |
+| `pnpm db:start`      | Start the local Supabase stack      |
+| `pnpm db:stop`       | Stop the local Supabase stack       |
+| `pnpm db:reset`      | Reapply migrations + seed           |
+| `pnpm db:migrate`    | Push Supabase migrations to remote  |
+| `pnpm deploy:vercel` | Deploy the web app to Vercel prod   |
 
 ### Backend (Supabase)
 
@@ -191,6 +193,12 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   │   │   │   ├── organizer/        #   /organizer         Organizer intake
 │   │   │   │   ├── digital/          #   /get-involved/digital Digital team guidelines
 │   │   │   │   └── donate/           #   /donate            (via next.config rewrites) Interac e-transfer donation info
+│   │   │   ├── form/                 # /form/*              Owned intake forms
+│   │   │   │   ├── speak/            #   /form/speak        Speaker/facilitator proposal form
+│   │   │   │   ├── host/             #   /form/host         Host inquiry form
+│   │   │   │   ├── sponsor/          #   /form/sponsor      Sponsor & tool sponsor form
+│   │   │   │   ├── organizer/        #   /form/organizer    Organizer team inquiry form
+│   │   │   │   └── general/          #   /form/general      General contact form
 │   │   │   ├── tasks/                # /tasks               Public board of tasks to pick up + apply
 │   │   │   ├── legal/                # /legal               Legal documents (shared layout)
 │   │   │   │   ├── terms-of-service/ #   /terms-of-service
@@ -209,6 +217,7 @@ The tree below doubles as a route map: the repo is a pnpm workspace monorepo wit
 │   ├── components/
 │   │   ├── layout/                   # Header, Footer
 │   │   ├── ui/                       # Reusable UI (buttons, cards, sections, etc.)
+│   │   ├── forms/                    # Owned intake form shell and field layouts
 │   │   ├── contribution/             # Public contribution-board UI
 │   │   ├── admin/                    # Admin back-office UI
 │   │   └── auth/                     # Admin login form
@@ -241,7 +250,7 @@ design tokens, architecture, and the delivery plan.
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com/) with the Vercel project Root Directory set to `apps/web`. Search engine indexing is
+The site deploys to [Vercel](https://vercel.com/) with the Vercel project Root Directory set to `apps/web` (or manually via `pnpm deploy:vercel` after linking the project). Search engine indexing is
 enabled site-wide via the `robots` metadata in
 [`apps/web/app/layout.tsx`](./apps/web/app/layout.tsx).
 
@@ -252,7 +261,7 @@ Vercel deploys the whole app; the Supabase-backed features (`/tasks` and
 
 ```bash
 pnpm exec supabase link --project-ref <ref> --workdir db
-pnpm exec supabase db push --workdir db
+pnpm db:migrate
 ```
 
 Then finish the production wiring: configure Slack for prod (the redirect

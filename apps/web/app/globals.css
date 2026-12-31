@@ -395,6 +395,22 @@
   border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
 }
 
+@media (width >= 40rem) {
+  .glass-sm {
+    background: color-mix(in srgb, var(--color-white) 55%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--color-border);
+  }
+
+  .dark .glass-sm {
+    background: color-mix(in srgb, var(--color-navy) 45%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+  }
+}
+
 .glass-subtle {
   background: color-mix(in srgb, var(--color-white) 35%, transparent);
   backdrop-filter: blur(16px) saturate(150%);

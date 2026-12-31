@@ -58,10 +58,16 @@ export default async function HomePage() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" size="md" asChild>
-                  <Link href="/events">See events</Link>
+                  <Link href="/events">
+                    <Calendar className="mr-2 size-5" aria-hidden="true" />
+                    See events
+                  </Link>
                 </Button>
                 <Button variant="outline" size="md" asChild>
-                  <Link href="/get-involved">Get involved</Link>
+                  <Link href="/get-involved">
+                    <Users className="mr-2 size-5" aria-hidden="true" />
+                    Get involved
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -76,7 +82,7 @@ export default async function HomePage() {
                       src={heroPosts[0].videoSrc}
                       poster={heroPosts[0].imageSrc}
                       description={heroPosts[0].videoDescription}
-                      preload="auto"
+                      preload="metadata"
                       className="absolute inset-0"
                       videoClassName="object-top"
                     />
@@ -100,7 +106,7 @@ export default async function HomePage() {
                       src={heroPosts[1].videoSrc}
                       poster={heroPosts[1].imageSrc}
                       description={heroPosts[1].videoDescription}
-                      preload="auto"
+                      preload="metadata"
                       className="absolute inset-0"
                       videoClassName="object-top"
                     />
