@@ -13,13 +13,13 @@
   },
   "dependencies": {
     "@techtank/shared": "workspace:*",
-    "oxfmt": "^0.79.0",
+    "oxfmt": "^0.83.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.1",
     "tsx": "^4.23.1",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.0"
   }
 }
