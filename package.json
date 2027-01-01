@@ -34,12 +34,12 @@
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "knip": "^6.45.1",
-    "lint-staged": "^17.6.1",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "knip": "^6.56.2",
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "oxlint-tailwindcss": "^1.17.2",
-    "supabase": "^3.2.0",
+    "supabase": "^3.7.0",
     "tsx": "^4.23.1"
   },
   "engines": {
